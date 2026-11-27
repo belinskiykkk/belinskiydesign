@@ -26,4 +26,4 @@ python3 -m http.server 5173
 
 ## Деплой
 
-Сайт статический — подойдёт Vercel, Netlify или GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+Сайт статический — Settings → Pages → Deploy from branch → `main` / root).
