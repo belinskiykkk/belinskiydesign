@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Подбор анализов через мини-тест — Константин</title>
+  <meta name="description" content="Кейс: Подбор анализов через мини-тест (Здоровье). Персональная рекомендация анализов через короткий мини-тест вместо сложного каталога">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0D0D" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      if (l) d.setAttribute('lang', l);
+      d.classList.remove('no-js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top" class="page-case" data-base="../" data-title-key="c3.title">
+
+<!-- Graffiti background (scrolls with the page) -->
+<div class="graffiti-clip" aria-hidden="true"><div class="graffiti"></div></div>
+
+<!-- ============ Top bar: track card + controls ============ -->
+<div class="topbar">
+  <a class="back-link" href="../#cases-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="case.back">Все кейсы</span></a>
+  <a class="track-card" id="track-card" href="#" target="_blank" rel="noopener">
+    <span class="track-bg" id="track-bg" aria-hidden="true"></span>
+    <img class="track-cover" id="track-cover" src="" width="48" height="48" alt="">
+    <span class="track-text">
+      <span class="track-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="nowPlaying">Сейчас в плейлисте</span></span>
+      <span class="track-title" id="track-title"></span>
+      <span class="track-artist" id="track-artist"></span>
+    </span>
+    <svg class="track-spotify" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.82 15.14a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.84-9.21-1.01a.66.66 0 0 1-.29-1.28c4-.91 7.43-.52 10.18 1.17.31.19.41.59.22.9zm1.29-2.86a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.59 11.78 1.39.39.24.51.74.27 1.13zm.11-2.98C14.84 8.8 9.27 8.62 6.05 9.6a.98.98 0 1 1-.57-1.88c3.7-1.12 9.84-.9 13.72 1.4a.98.98 0 0 1-1 1.68z"/></svg>
+  </a>
+  <div class="controls">
+    <div class="seg t" role="group" aria-label="Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="seg t" role="group" aria-label="Тема" data-i18n-aria="themeLabel">
+      <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Светлая" data-i18n-aria="light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Тёмная" data-i18n-aria="dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap case-page">
+
+  <header class="cp-head" data-reveal>
+    <div class="cp-company"><span class="logo">З</span><span><b data-i18n="c3.company">Здоровье</b></span></div>
+    <h1 class="cp-title display" data-i18n="c3.title">Подбор анализов через мини-тест</h1>
+    <div class="kpis"><span class="kpi-i"><b>+18%</b><span data-i18n="c3.k1">прямых покупок анализов</span></span><span class="kpi-i"><b>+24%</b><span data-i18n="c3.k2">добавлений в корзину</span></span></div>
+    <p class="cp-hook" data-i18n="c3.hook">Персональная рекомендация анализов через короткий мини-тест вместо сложного каталога</p>
+    <dl class="cp-facts">
+      <div><dt data-i18n="f.role">Роль</dt><dd>Product Designer</dd></div>
+      <div><dt data-i18n="f.platform">Платформа</dt><dd data-i18n="c3.tags">HealthTech · B2C · Mobile</dd></div>
+      <div><dt data-i18n="f.status">Статус</dt><dd><span class="status">Shipped</span></dd></div>
+    </dl>
+  </header>
+
+  <section class="cp-body" aria-label="Кейс" data-i18n-aria="case.aria">
+    <div class="cp-media cover stage stage--hp" data-reveal>
+        <button type="button" class="zoom-btn" aria-label="Открыть на весь экран" data-i18n-aria="zoom" data-zoom-move=".iphone--hp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <div class="iphone iphone--hp">
+          <span class="proto-tip" data-i18n="clickMe" aria-hidden="true">Покликай меня</span>
+          <div class="hp-screen">
+            <div class="hp" id="hp">
+              <div class="hp-sbar" aria-hidden="true"><span class="hp-sbar-t">9:41</span><span class="hp-island"></span><span class="hp-sbar-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zM8 9a1.6 1.6 0 1 0 0 3.2A1.6 1.6 0 0 0 8 9z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4z" fill="currentColor" opacity=".4"/></svg></span></div>
+        <section class="hp-page hp-page--img is-active" data-page="main" aria-label="главная">
+          <div class="hp-scroll"><div class="hp-canvas" style="height:1268px">
+            <img src="../assets/health/main.webp" alt="Здоровье: главная" width="374" height="1268" loading="lazy" decoding="async">
+            <button type="button" class="hp-hs" data-go="analyses" aria-label="Анализы" style="left:196px;top:230px;width:161px;height:192px"></button>
+          </div></div>
+          <div class="hp-fixtop" style="background-image:url(../assets/health/main.webp)"></div>
+        </section>
+        <section class="hp-page hp-page--img" data-page="analyses" aria-label="анализы">
+          <div class="hp-scroll"><div class="hp-canvas" style="height:1268px">
+            <img src="../assets/health/analyses.webp" alt="Здоровье: анализы" width="374" height="1268" loading="lazy" decoding="async">
+            <button type="button" class="hp-hs" data-back aria-label="Назад" style="left:14px;top:54px;width:90px;height:36px"></button>
+            <button type="button" class="hp-hs" data-go="q1" aria-label="Перейти к тесту" style="left:38px;top:316px;width:146px;height:38px"></button>
+            <button type="button" class="hp-hs" data-go="women" aria-label="Женское здоровье" style="left:161px;top:432px;width:135px;height:131px"></button>
+          </div></div>
+          <div class="hp-fixtop" style="background-image:url(../assets/health/analyses.webp)"></div>
+        </section>
+        <section class="hp-page hp-page--img" data-page="women" aria-label="женское здоровье">
+          <div class="hp-scroll"><div class="hp-canvas" style="height:987px">
+            <img src="../assets/health/women.webp" alt="Здоровье: женское здоровье" width="374" height="987" loading="lazy" decoding="async">
+            <button type="button" class="hp-hs" data-back aria-label="Назад" style="left:14px;top:54px;width:90px;height:36px"></button>
+            <button type="button" class="hp-hs" data-go="kok" aria-label="Обследование перед приёмом КОК" style="left:16px;top:347px;width:342px;height:90px"></button>
+          </div></div>
+          <div class="hp-fixtop" style="background-image:url(../assets/health/women.webp)"></div>
+        </section>
+        <section class="hp-page hp-page--img" data-page="kok" aria-label="обследование перед приёмом КОК">
+          <div class="hp-scroll"><div class="hp-canvas" style="height:1658px">
+            <img src="../assets/health/kok.webp" alt="Здоровье: обследование перед приёмом КОК" width="374" height="1658" loading="lazy" decoding="async">
+            <button type="button" class="hp-hs" data-back aria-label="Назад" style="left:14px;top:54px;width:90px;height:36px"></button>
+            <button type="button" class="hp-hs" data-go="lipid" aria-label="Липидный профиль, базовый" style="left:15px;top:285px;width:342px;height:141px"></button>
+          </div></div>
+          <div class="hp-fixtop" style="background-image:url(../assets/health/kok.webp)"></div>
+          <div class="hp-fixbot" style="height:90px;background-image:url(../assets/health/kok.webp);background-position:0 -1568px"><button type="button" class="hp-hs" data-action="add" data-sheet="kok" aria-label="Добавить весь набор" style="left:16px;top:17px;width:342px;height:41px"></button></div>
+        </section>
+        <section class="hp-page hp-page--img" data-page="lipid" aria-label="липидный профиль, базовый">
+          <div class="hp-scroll"><div class="hp-canvas" style="height:909px">
+            <img src="../assets/health/lipid.webp" alt="Здоровье: липидный профиль, базовый" width="374" height="909" loading="lazy" decoding="async">
+            <button type="button" class="hp-hs" data-back aria-label="Назад" style="left:14px;top:54px;width:90px;height:36px"></button>
+          </div></div>
+          <div class="hp-fixtop" style="background-image:url(../assets/health/lipid.webp)"></div>
+          <div class="hp-fixbot" style="height:89px;background-image:url(../assets/health/lipid.webp);background-position:0 -820px"><button type="button" class="hp-hs" data-action="add" data-sheet="lipid" aria-label="Добавить весь комплекс" style="left:16px;top:16px;width:342px;height:41px"></button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q1" aria-label="Вопрос 1">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">1 из 7</span></div>
+          <div class="hp-progress"><i style="width:14.3%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Сколько вам лет?</h4>
+            <p class="hp-sub">Возраст влияет на нормы гормонов</p>
+            <div class="hp-opts" data-multi="false">
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>До 25</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>25–34</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>35–44</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>45 и старше</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="q2" disabled>Далее</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q2" aria-label="Вопрос 2">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">2 из 7</span></div>
+          <div class="hp-progress"><i style="width:28.6%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Что для вас сейчас важнее всего?</h4>
+            <p class="hp-sub">Выберите один вариант</p>
+            <div class="hp-opts" data-multi="false">
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Планирую начать приём контрацептивов</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Нерегулярный цикл</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Планирую беременность</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Профилактика и общий контроль</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="q3" disabled>Далее</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q3" aria-label="Вопрос 3">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">3 из 7</span></div>
+          <div class="hp-progress"><i style="width:42.9%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Принимаете гормональные препараты?</h4>
+            <p class="hp-sub">Включая оральные контрацептивы</p>
+            <div class="hp-opts" data-multi="false">
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Нет, но планирую</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Да, уже принимаю</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Нет и не планирую</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="q4" disabled>Далее</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q4" aria-label="Вопрос 4">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">4 из 7</span></div>
+          <div class="hp-progress"><i style="width:57.1%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Есть ли что-то из этого?</h4>
+            <p class="hp-sub">Можно выбрать несколько</p>
+            <div class="hp-opts" data-multi="true">
+            <button type="button" class="hp-opt" role="checkbox" aria-checked="false"><span class="hp-mark"></span>Отёки и тяжесть в ногах</button>
+            <button type="button" class="hp-opt" role="checkbox" aria-checked="false"><span class="hp-mark"></span>Частые головные боли</button>
+            <button type="button" class="hp-opt" role="checkbox" aria-checked="false"><span class="hp-mark"></span>Перепады настроения</button>
+            <button type="button" class="hp-opt" role="checkbox" aria-checked="false"><span class="hp-mark"></span>Ничего из перечисленного</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="q5" disabled>Далее</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q5" aria-label="Вопрос 5">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">5 из 7</span></div>
+          <div class="hp-progress"><i style="width:71.4%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Были ли у близких тромбозы, инсульт или инфаркт до 50 лет?</h4>
+            <p class="hp-sub">Это важно для оценки рисков</p>
+            <div class="hp-opts" data-multi="false">
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Да</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Нет</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Не знаю</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="q6" disabled>Далее</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q6" aria-label="Вопрос 6">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">6 из 7</span></div>
+          <div class="hp-progress"><i style="width:85.7%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Вы курите?</h4>
+            
+            <div class="hp-opts" data-multi="false">
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Да</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Нет</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Бросила меньше года назад</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="q7" disabled>Далее</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="q7" aria-label="Вопрос 7">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">7 из 7</span></div>
+          <div class="hp-progress"><i style="width:100.0%"></i></div>
+          <div class="hp-body">
+            <span class="hp-kicker">Мини-тест</span>
+            <h4 class="hp-q">Когда вы последний раз сдавали анализы на гормоны?</h4>
+            
+            <div class="hp-opts" data-multi="false">
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Меньше полугода назад</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>6–12 месяцев назад</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Больше года назад</button>
+            <button type="button" class="hp-opt" role="radio" aria-checked="false"><span class="hp-mark"></span>Никогда не сдавала</button>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="result" disabled>Показать результат</button></div>
+        </section>
+        <section class="hp-page hp-page--quiz" data-page="result" aria-label="Результат">
+          <div class="hp-sb"><span>9:41</span><span class="hp-sb-i"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.7zm0 3.4c.5 0 .9.2 1.2.5L8 11 6.8 9.6c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+          <div class="hp-nav"><button type="button" class="hp-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Назад</button><span class="hp-step">Готово</span></div>
+          <div class="hp-progress"><i style="width:100%"></i></div>
+          <div class="hp-body">
+            <div class="hp-done">✓</div>
+            <h4 class="hp-q">Мы подобрали для вас чекап</h4>
+            <p class="hp-sub">На основе ваших ответов — из подборки «Женское здоровье»</p>
+            <div class="hp-card">
+              <div class="hp-card-t">Обследование перед приемом КОК</div>
+              <div class="hp-chips"><span class="hp-chip g">От 300р</span><span class="hp-chip">15 анализов</span><span class="hp-chip">За 4 дня</span><span class="hp-chip">Гормоны</span></div>
+              <ul class="hp-why">
+                <li>Вы планируете начать приём контрацептивов</li>
+                <li>Проверим гормоны и свёртываемость крови</li>
+                <li>Учтём риски тромбозов по семейной истории</li>
+              </ul>
+            </div>
+          </div>
+          <div class="hp-foot"><button type="button" class="hp-btn" data-go="kok">Посмотреть набор</button><button type="button" class="hp-link" data-restart>Пройти тест заново</button></div>
+        </section>
+        <div class="hp-sheet" aria-live="polite">
+          <div class="hp-sheet-card">
+            <span class="hp-grab"></span>
+            <div class="hp-done">✓</div>
+            <div class="hp-sheet-t">Набор добавлен в корзину</div>
+            <div class="hp-sheet-s" id="hp-sheet-s">Обследование перед приемом КОК · 11 анализов</div>
+            <div class="hp-sheet-p" id="hp-sheet-p">10 520 ₽</div>
+            <button type="button" class="hp-btn" data-close-sheet>Перейти в корзину</button>
+            <button type="button" class="hp-link" data-restart>Начать сначала</button>
+          </div>
+        </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="cp-text">
+      <section class="cp-sec"><h2 data-i18n="h.problem">Проблемы до внедрения</h2><ul data-i18n-list="c3.p"></ul></section>
+      <section class="cp-sec"><h2 data-i18n="h.solution">Решение</h2><ul data-i18n-list="c3.s"></ul></section>
+      <section class="cp-sec cp-sec--res"><h2 data-i18n="h.result">Результат</h2><ul data-i18n-list="c3.r"></ul></section>
+    </div>
+  </section>
+
+  <nav class="cp-next" aria-label="Другие кейсы" data-i18n-aria="case.more">
+    <a href="../rosbank/" class="cp-next-link"><span class="sub" data-i18n="case.nextLabel">Следующий кейс</span><span class="cp-next-title"><span data-i18n="c4.title">Выпуск виртуальной карты</span> <span class="arrow" aria-hidden="true">→</span></span></a>
+  </nav>
+
+  <footer class="connect" id="connect">
+    <h2 class="section-title display" data-reveal data-i18n="connect">Газ знакомиться</h2>
+    <nav class="dock t" id="footer-dock" data-reveal style="--i:1" aria-label="Контакты" data-i18n-aria="contactsAria">
+      <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" aria-label="CV">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
+        <span>CV</span>
+      </a>
+      <a class="dock-btn" data-link="telegram" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+        <span>Telegram</span>
+      </a>
+    </nav>
+    <p class="foot">© <span id="year">2026</span> <span data-i18n="name">Константин</span></p>
+  </footer>
+</main>
+
+<!-- ============ Floating CTA (appears once the intro buttons scroll away) ============ -->
+<nav class="float-cta" id="float-cta" aria-label="Быстрые контакты" data-i18n-aria="quickAria" aria-hidden="true">
+  <a class="dock-btn" data-link="telegram" href="#" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+    <span data-i18n="contact">Связаться</span>
+  </a>
+  <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
+    <span>CV</span>
+  </a>
+</nav>
+
+<button type="button" class="to-top" id="to-top" aria-label="Наверх" data-i18n-aria="toTop" tabindex="-1" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============ Figma-style multiplayer cursor (desktop only) ============ -->
+<div class="fcursor" id="fcursor" aria-hidden="true">
+  <svg class="fcursor-arrow" viewBox="0 0 20 22" width="20" height="22"><path d="M2 1.5l15.5 9-7 1.6-3.6 6.6z" fill="#C6FF00" stroke="#0D0D0D" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <span class="fcursor-label" id="fcursor-label">Вы</span>
+</div>
+
+<!-- ============ Lightbox ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр" hidden>
+  <div class="lb-stage" id="lb-stage"></div>
+  <button type="button" class="lb-btn lb-close" aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Назад" data-i18n-aria="prev" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="lb-btn lb-next" aria-label="Вперёд" data-i18n-aria="next" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="lb-count" id="lb-count" hidden></span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

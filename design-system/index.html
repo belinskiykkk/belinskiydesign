@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Дизайн-система — Константин</title>
+  <meta name="description" content="Кейс: Дизайн-система (ИТ Контакт). Единая библиотека компонентов, UX-паттерны и гайдлайны для mobile и web — со светлой и тёмной темой. Компоненты можно потрогать: переключайте вкладки и тему.">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0D0D" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      if (l) d.setAttribute('lang', l);
+      d.classList.remove('no-js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top" class="page-case" data-base="../" data-title-key="c6.title">
+
+<!-- Graffiti background (scrolls with the page) -->
+<div class="graffiti-clip" aria-hidden="true"><div class="graffiti"></div></div>
+
+<!-- ============ Top bar: track card + controls ============ -->
+<div class="topbar">
+  <a class="back-link" href="../#cases-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="case.back">Все кейсы</span></a>
+  <a class="track-card" id="track-card" href="#" target="_blank" rel="noopener">
+    <span class="track-bg" id="track-bg" aria-hidden="true"></span>
+    <img class="track-cover" id="track-cover" src="" width="48" height="48" alt="">
+    <span class="track-text">
+      <span class="track-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="nowPlaying">Сейчас в плейлисте</span></span>
+      <span class="track-title" id="track-title"></span>
+      <span class="track-artist" id="track-artist"></span>
+    </span>
+    <svg class="track-spotify" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.82 15.14a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.84-9.21-1.01a.66.66 0 0 1-.29-1.28c4-.91 7.43-.52 10.18 1.17.31.19.41.59.22.9zm1.29-2.86a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.59 11.78 1.39.39.24.51.74.27 1.13zm.11-2.98C14.84 8.8 9.27 8.62 6.05 9.6a.98.98 0 1 1-.57-1.88c3.7-1.12 9.84-.9 13.72 1.4a.98.98 0 0 1-1 1.68z"/></svg>
+  </a>
+  <div class="controls">
+    <div class="seg t" role="group" aria-label="Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="seg t" role="group" aria-label="Тема" data-i18n-aria="themeLabel">
+      <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Светлая" data-i18n-aria="light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Тёмная" data-i18n-aria="dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap case-page">
+
+  <header class="cp-head" data-reveal>
+    <div class="cp-company"><span class="logo">ИТ</span><span><b data-i18n="c2.company">ИТ Контакт</b><span class="sub" data-i18n="itc.desc">Финтех-компания: продукты для оптимизации бизнес-процессов клиентов по всему миру</span></span></div>
+    <h1 class="cp-title display" data-i18n="c6.title">Дизайн-система</h1>
+    
+    <p class="cp-hook" data-i18n="c6.hook">Единая библиотека компонентов, UX-паттерны и гайдлайны для mobile и web — со светлой и тёмной темой. Компоненты можно потрогать: переключайте вкладки и тему.</p>
+    <dl class="cp-facts">
+      <div><dt data-i18n="f.role">Роль</dt><dd>Product Designer</dd></div>
+      <div><dt data-i18n="f.platform">Платформа</dt><dd data-i18n="c6.tags">B2B · B2C · Mobile + Web</dd></div>
+      <div><dt data-i18n="f.status">Статус</dt><dd><span class="status">Shipped</span></dd></div>
+    </dl>
+  </header>
+
+  <section class="cp-body" aria-label="Кейс" data-i18n-aria="case.aria">
+    <div class="cp-media cp-media--wide cover stage stage--ds" data-reveal>
+        <div class="ds" data-ds-theme="light">
+          <div class="ds-toolbar">
+            <div class="ds-tabs" role="tablist" aria-label="Компоненты" data-i18n-aria="ds.tabsAria">
+              <button type="button" role="tab" aria-selected="true" data-ds-tab="radio">Radio button</button>
+              <button type="button" role="tab" aria-selected="false" data-ds-tab="date">Date picker</button>
+              <button type="button" role="tab" aria-selected="false" data-ds-tab="input">Text input</button>
+            </div>
+            <div class="ds-right">
+            <div class="ds-theme" role="group" aria-label="Тема компонентов" data-i18n-aria="ds.themeAria">
+              <button type="button" aria-pressed="true" data-ds-set="light" aria-label="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+              <button type="button" aria-pressed="false" data-ds-set="dark" aria-label="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+            </div>
+            <button type="button" class="zoom-btn zoom-btn--inline" aria-label="Открыть на весь экран" data-i18n-aria="zoom" data-zoom-move=".ds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            </div>
+          </div>
+
+          <div class="ds-panel" data-ds-panel="radio">
+            <div class="ds-radios">
+              <div class="ds-rrow" role="radiogroup" aria-label="enabled" data-state="Enabled">
+                <div class="ds-col"><span class="ds-label">Label</span><button type="button" role="radio" aria-checked="false" class="ds-opt"><span class="ds-dot"></span>Radio button</button></div>
+              </div>
+              <div class="ds-rrow is-focus" role="radiogroup" aria-label="focused" data-state="Focused">
+                <div class="ds-col"><span class="ds-label">Label</span><button type="button" role="radio" aria-checked="false" class="ds-opt"><span class="ds-dot"></span>Radio button</button></div>
+              </div>
+              <div class="ds-rrow is-hover" role="radiogroup" aria-label="hover" data-state="Hover">
+                <div class="ds-col"><span class="ds-label">Label</span><button type="button" role="radio" aria-checked="false" class="ds-opt"><span class="ds-dot"></span>Radio button</button></div>
+              </div>
+              <div class="ds-rrow is-error" role="radiogroup" aria-label="error" data-state="Error">
+                <div class="ds-col"><span class="ds-label">Label</span><button type="button" role="radio" aria-checked="false" class="ds-opt"><span class="ds-dot"></span>Radio button</button><span class="ds-msg err"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5v4.2M8 10.8v.6" stroke="var(--ds-on-err)" stroke-width="1.6" stroke-linecap="round"/></svg>Error text goes here</span></div>
+              </div>
+              <div class="ds-rrow is-warning" role="radiogroup" aria-label="warning" data-state="Warning">
+                <div class="ds-col"><span class="ds-label">Label</span><button type="button" role="radio" aria-checked="false" class="ds-opt"><span class="ds-dot"></span>Radio button</button><span class="ds-msg warn"><svg viewBox="0 0 16 16"><path d="M8 1.5l7 13H1z" fill="#F1C21B"/><path d="M8 6v4M8 12v.5" stroke="#161616" stroke-width="1.5" stroke-linecap="round"/></svg>Warning text goes here</span></div>
+              </div>
+              <div class="ds-rrow is-disabled" role="radiogroup" aria-label="disabled" aria-disabled="true" data-state="Disabled">
+                <div class="ds-col"><span class="ds-label">Label</span><button type="button" role="radio" aria-checked="false" class="ds-opt"><span class="ds-dot"></span>Radio button</button></div>
+              </div>
+              <div class="ds-rrow is-skeleton" role="radiogroup" aria-label="skeleton" data-state="Skeleton">
+                <span class="ds-opt"><span class="ds-dot"></span><span class="ds-skel"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-panel" data-ds-panel="input" hidden>
+            <div class="ds-ti">
+              <div class="ds-ctrls">
+                <div class="ds-ctrl"><span class="ds-label">State</span><div class="ds-seg" data-ti="state" role="group" aria-label="State">
+                  <button type="button" aria-pressed="true" data-v="enabled">Enabled</button><button type="button" aria-pressed="false" data-v="focused">Focused</button><button type="button" aria-pressed="false" data-v="error">Error</button><button type="button" aria-pressed="false" data-v="warning">Warning</button><button type="button" aria-pressed="false" data-v="disabled">Disabled</button><button type="button" aria-pressed="false" data-v="readonly">Read-only</button><button type="button" aria-pressed="false" data-v="skeleton">Skeleton</button>
+                </div></div>
+                <div class="ds-ctrl"><span class="ds-label">Size</span><div class="ds-seg" data-ti="size" role="group" aria-label="Size">
+                  <button type="button" aria-pressed="false" data-v="s">S · 32</button><button type="button" aria-pressed="true" data-v="m">M · 40</button><button type="button" aria-pressed="false" data-v="l">L · 48</button>
+                </div></div>
+              </div>
+              <div class="ds-ti-stage">
+                <div class="ds-ti-field" data-state="enabled" data-size="m">
+                  <label class="ds-label" for="ds-ti-in">Label</label>
+                  <div class="ds-ti-box"><input id="ds-ti-in" type="text" placeholder="Placeholder" autocomplete="off"><svg class="ds-ti-err" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.2v4.6M8 11.2v.4" stroke="var(--ds-on-err)" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="ds-ti-warn" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15.2 14.4H.8z" fill="#F1C21B"/><path d="M8 6v4M8 12v.3" stroke="#161616" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                  <span class="ds-help ds-ti-help">Optional helper text</span>
+                  <div class="ds-ti-skel" aria-hidden="true"><i></i><b></b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ds-panel" data-ds-panel="date" hidden>
+            <div class="ds-date">
+              <div class="ds-field-wrap">
+                <span class="ds-label">Label</span>
+                <button type="button" class="ds-field is-active" id="ds-date-field" aria-haspopup="dialog" aria-expanded="true"><span class="ds-value">04/05/2026</span><svg viewBox="0 0 16 16"><path d="M5 1.5v2M11 1.5v2M2.5 5.5h11M3.5 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+                <div class="ds-cal" id="ds-cal" role="dialog" aria-label="Calendar">
+                  <div class="ds-cal-head">
+                    <span class="ds-month" id="ds-month">May 2026 <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span>
+                    <span class="ds-nav"><button type="button" data-ds-nav="-1" aria-label="Previous month"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><button type="button" data-ds-nav="1" aria-label="Next month"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></span>
+                  </div>
+                  <div class="ds-week"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+                  <div class="ds-days" id="ds-days"></div>
+                </div>
+              </div>
+              <div class="ds-date-states">
+                <div class="ds-field-wrap"><span class="ds-label">Label</span><button type="button" class="ds-field"><span class="ds-ph">mm/dd/yyyy</span><svg viewBox="0 0 16 16"><path d="M5 1.5v2M11 1.5v2M2.5 5.5h11M3.5 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button><span class="ds-help">Optional helper text</span></div>
+                <div class="ds-field-wrap is-error"><span class="ds-label">Label</span><button type="button" class="ds-field"><span class="ds-value">04/05/2026</span><svg class="ds-st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5v4.2M8 10.8v.6" stroke="var(--ds-on-err)" stroke-width="1.6" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16"><path d="M5 1.5v2M11 1.5v2M2.5 5.5h11M3.5 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button><span class="ds-help">Error message</span></div>
+                <div class="ds-field-wrap is-warning"><span class="ds-label">Label</span><button type="button" class="ds-field"><span class="ds-value">04/05/2026</span><svg class="ds-st" viewBox="0 0 16 16"><path d="M8 1.5l7 13H1z" fill="#F1C21B"/><path d="M8 6v4M8 12v.5" stroke="#161616" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16"><path d="M5 1.5v2M11 1.5v2M2.5 5.5h11M3.5 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button><span class="ds-help">Warning message</span></div>
+                <div class="ds-field-wrap is-disabled"><span class="ds-label">Label</span><span class="ds-field"><span class="ds-ph">mm/dd/yyyy</span><svg viewBox="0 0 16 16"><path d="M5 1.5v2M11 1.5v2M2.5 5.5h11M3.5 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></span><span class="ds-help">Optional helper text</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="cp-text">
+      <section class="cp-sec"><h2 data-i18n="h.problem">Проблемы до внедрения</h2><ul data-i18n-list="c6.p"></ul></section>
+      <section class="cp-sec"><h2 data-i18n="h.solution">Решение</h2><ul data-i18n-list="c6.s"></ul></section>
+      <section class="cp-sec cp-sec--res"><h2 data-i18n="h.result">Результат</h2><ul data-i18n-list="c6.r"></ul></section>
+    </div>
+  </section>
+
+  <section class="us" id="us-ds" data-us="ds" aria-labelledby="us-ds-title" data-reveal></section>
+
+  <nav class="cp-next" aria-label="Другие кейсы" data-i18n-aria="case.more">
+    <a href="../health/" class="cp-next-link"><span class="sub" data-i18n="case.nextLabel">Следующий кейс</span><span class="cp-next-title"><span data-i18n="c3.title">Подбор анализов через мини-тест</span> <span class="arrow" aria-hidden="true">→</span></span></a>
+  </nav>
+
+  <footer class="connect" id="connect">
+    <h2 class="section-title display" data-reveal data-i18n="connect">Газ знакомиться</h2>
+    <nav class="dock t" id="footer-dock" data-reveal style="--i:1" aria-label="Контакты" data-i18n-aria="contactsAria">
+      <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" aria-label="CV">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
+        <span>CV</span>
+      </a>
+      <a class="dock-btn" data-link="telegram" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+        <span>Telegram</span>
+      </a>
+    </nav>
+    <p class="foot">© <span id="year">2026</span> <span data-i18n="name">Константин</span></p>
+  </footer>
+</main>
+
+<!-- ============ Floating CTA (appears once the intro buttons scroll away) ============ -->
+<nav class="float-cta" id="float-cta" aria-label="Быстрые контакты" data-i18n-aria="quickAria" aria-hidden="true">
+  <a class="dock-btn" data-link="telegram" href="#" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+    <span data-i18n="contact">Связаться</span>
+  </a>
+  <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
+    <span>CV</span>
+  </a>
+</nav>
+
+<button type="button" class="to-top" id="to-top" aria-label="Наверх" data-i18n-aria="toTop" tabindex="-1" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============ Figma-style multiplayer cursor (desktop only) ============ -->
+<div class="fcursor" id="fcursor" aria-hidden="true">
+  <svg class="fcursor-arrow" viewBox="0 0 20 22" width="20" height="22"><path d="M2 1.5l15.5 9-7 1.6-3.6 6.6z" fill="#C6FF00" stroke="#0D0D0D" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <span class="fcursor-label" id="fcursor-label">Вы</span>
+</div>
+
+<!-- ============ Lightbox ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр" hidden>
+  <div class="lb-stage" id="lb-stage"></div>
+  <button type="button" class="lb-btn lb-close" aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Назад" data-i18n-aria="prev" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="lb-btn lb-next" aria-label="Вперёд" data-i18n-aria="next" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="lb-count" id="lb-count" hidden></span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>
