@@ -1017,7 +1017,7 @@ const US_DS = {
       { t: 'Отрисовка', steps: [
         ['act', 'Собираю анатомию и варианты на Auto Layout: размеры <mark>S / M / L</mark>'],
         ['act', 'Отрисовываю все стейты:', '', '', null, ['Enabled, Hover, Focused', 'Error, Warning', 'Disabled, Read-only, Skeleton']],
-        ['chk', 'Проходит по доступности?', 'Контраст WCAG AA, фокус с клавиатуры, зона касания от 44 px · Нет → правлю и проверяю снова', 'loop']
+        ['chk', 'Компонентом удобно пользоваться всем?', 'Текст хорошо читается, всё работает с клавиатуры, в кнопки легко попасть пальцем · Нет → правлю и проверяю снова', 'loop']
       ] },
       { t: 'Документация', steps: [
         ['act', 'Пишу гайдлайн: назначение, когда использовать и когда нет, do / don’t'],
@@ -1057,7 +1057,7 @@ const US_DS = {
       { t: 'Design', steps: [
         ['act', 'Lay out the anatomy and variants with Auto Layout: sizes <mark>S / M / L</mark>'],
         ['act', 'Design every state:', '', '', null, ['Enabled, Hover, Focused', 'Error, Warning', 'Disabled, Read-only, Skeleton']],
-        ['chk', 'Does it pass accessibility?', 'WCAG AA contrast, keyboard focus, 44 px touch target · No → fix and re-check', 'loop']
+        ['chk', 'Is it easy for everyone to use?', 'Text is easy to read, everything works from the keyboard, buttons are easy to tap · No → fix and re-check', 'loop']
       ] },
       { t: 'Documentation', steps: [
         ['act', 'Write the guideline: purpose, when to use and when not to, do / don’t'],
