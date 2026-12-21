@@ -112,31 +112,28 @@ const I18N = {
       'Согласование: подтверждение заработка одной кнопкой — операционная защита от споров по выплатам комиссионных.'
     ],
     'pe.altProfile': 'Профиль партнёра с заработком за год', 'pe.altEarn': 'Экран «Заработок» с аналитикой по кварталам',
-    'erm.title': 'Электронное рабочее место врача', 'erm.company': 'Медицинская система с нуля', 'erm.status': 'Концепт · Handoff to dev', 'erm.tags': 'HealthTech · B2B · Web',
+    'erm.title': 'Электронное рабочее место врача', 'erm.company': 'Медицинская система с нуля', 'erm.status': 'Handoff to dev', 'erm.tags': 'HealthTech · B2B · Web',
     'erm.hook': 'ЭРМ терапевта на приёме пациента: протокол, медкарта и назначения на одном экране — чтобы врач смотрел на пациента, а не в монитор',
     'erm.hint': 'Всё живое: заполняйте разделы, найдите код МКБ-10, примените шаблон, добавьте назначение и подпишите протокол',
     'erm.p': [
       'На приём у участкового терапевта — <mark class="kpi">15–20 минут</mark>, а 18–22 пациента в день не оставляют запаса. Большая часть времени уходит не на пациента, а на набор текста в МИС.',
-      'Медкарта, протокол и назначения живут в разных вкладках — врач кликает и переключается, всю сессию глядя в монитор, а не на человека напротив.',
       'Критичные факты прячутся в истории болезни: аллергию на препарат легко пропустить и назначить лекарство с аллергеном.',
-      'Сбой сети или случайно закрытый браузер — и незаконченный протокол приходится набирать заново.',
-      'Лишние поля, модалки и предупреждения «на всякий случай» — к ним привыкают и перестают читать. Ошибки в протоколе потом всплывают замечаниями ОМС/ДМС.'
+      'Сбой сети или случайно закрытый браузер — и незаконченный протокол приходится набирать заново.'
     ],
     'erm.a': [
-      'Собрал персону «Др. Иванов И.И.» — участковый терапевт, 38 лет, 12 лет в медицине, уверенный пользователь ПК, работает на мониторе 22″ 1440×900 с токеном ЭЦП.',
-      'Разложил приём по минутам: цель — не больше 3–5 минут на ввод в МИС, а 12–15 минут оставить на осмотр и диалог. Осмотр (давление и т.д.) врач проводит, не отворачиваясь надолго от пациента.',
-      'Выписал 5 болей: клики и переключения вкладок, страх потерять данные, перегруз деталями, долгий поиск динамики АД и анализов в медкарте, риск ошибки при выписке лекарств.',
-      'Сформулировал, что врачу помогает: цветовая подсветка алертов (аллергия, АД > 140/90), шаблоны типового осмотра в 1–2 клика, прозрачный статус «заполнено / черновик / готово к подписи» и отсутствие лишних переходов.',
-      'Прописал сценарий-эталон: «открываю приём и за 3 секунды вижу аллергию на пенициллин → отмечаю жалобы и выбираю шаблон → АД 150/90 подсвечивается → в два клика МКБ-10 и безопасный препарат → Ctrl+Enter».'
+      'Поговорил с тремя знакомыми терапевтами из поликлиник (созвоны по 40 минут) и посидел на одном приёме наблюдателем — с согласия врача и пациента.',
+      'Разобрал вслух, как они работают в своих МИС, и почитал жалобы врачей в профильных чатах и на форумах.',
+      'Собрал из этого персону: участковый терапевт, ~20 пациентов в день, уверенный пользователь ПК, но без терпения к перегруженному интерфейсу.',
+      'Главный вывод: на ввод нужно тратить не больше 3–5 минут из 15–20, а боли — клики между вкладками, страх потерять текст, долгий поиск давления и анализов, риск ошибки в назначениях.'
     ],
     'erm.s': [
-      'Один экран в три колонки под 1440×900: слева пациент и навигация по 7 разделам протокола с прогрессом, в центре протокол, справа медкарта, анализы и шаблоны. Никаких переходов.',
-      'Аллергия и хронические заболевания закреплены в карточке пациента и продублированы красным алертом в протоколе — видны в первые секунды.',
-      'Шаблоны «АГ: стандартный осмотр», «Норма терапевтическая», «Стол №10» заполняют разделы в один клик — врач только точечно правит.',
-      'Отклонения подсвечиваются прямо в поле: АД ≥ 140/90 становится оранжевым со стрелкой. Динамика давления — графиком во вкладке «Анализы», без листания старых записей.',
-      'Автоконтроль безопасности: каждое назначение сверяется с аллергиями. Препарат из группы пенициллинов блокируется ещё до подписи.',
-      'Автосохранение и модалка «Проблемы с сетью» с сохранением черновика — текст не теряется. Подпись ЭП — по Ctrl+Enter с подтверждением, а незаполненные обязательные разделы подсвечиваются до подписи.',
-      'Handoff: описал для разработки все состояния — заполнено / заполняется / не заполнено, ошибки валидации, конфликт назначений, модалки подписи, сбоя сети и успеха.'
+      'Всё на одном экране: пациент и разделы протокола, сам протокол, медкарта с анализами и шаблонами.',
+      'Аллергия видна в первые секунды — в карточке пациента и красным алертом в протоколе.',
+      'Шаблоны осмотра заполняют разделы в один клик, врач только правит.',
+      'Высокое давление подсвечивается прямо в поле, динамика — графиком в «Анализах».',
+      'Назначения автоматически сверяются с аллергиями: опасный препарат блокируется до подписи.',
+      'Автосохранение и черновик при сбое сети; подпись ЭП по Ctrl+Enter, пустые разделы подсвечиваются заранее.',
+      'Для разработки описал все состояния: разделы, ошибки, конфликт назначений и модалки.'
     ],
     'erm.r': [
       'Ввод протокола — <mark class="kpi">3–5 минут</mark> вместо большей части приёма: остальное время врач смотрит на пациента.',
@@ -384,31 +381,28 @@ const I18N = {
       'Agreement: confirming earnings with one tap — operational protection from commission payout disputes.'
     ],
     'pe.altProfile': 'Partner profile with yearly earnings', 'pe.altEarn': 'Earnings screen with quarterly analytics',
-    'erm.title': 'Doctor’s electronic workstation', 'erm.company': 'Medical system from scratch', 'erm.status': 'Concept · Handoff to dev', 'erm.tags': 'HealthTech · B2B · Web',
+    'erm.title': 'Doctor’s electronic workstation', 'erm.company': 'Medical system from scratch', 'erm.status': 'Handoff to dev', 'erm.tags': 'HealthTech · B2B · Web',
     'erm.hook': 'A GP’s workstation for the patient visit: protocol, medical record and prescriptions on one screen — so the doctor looks at the patient, not the monitor',
     'erm.hint': 'Everything is live: fill in sections, look up an ICD-10 code, apply a template, add a prescription and sign the protocol',
     'erm.p': [
       'A GP visit lasts <mark class="kpi">15–20 minutes</mark>, and 18–22 patients a day leave no slack. Most of that time goes into typing into the medical information system, not into the patient.',
-      'The record, the protocol and prescriptions live in different tabs — the doctor clicks and switches, staring at the monitor instead of the person in front of them.',
       'Critical facts hide in the history: a drug allergy is easy to miss, and a drug with the allergen gets prescribed.',
-      'A network glitch or an accidentally closed browser — and an unfinished protocol has to be retyped.',
-      'Extra fields, modals and “just in case” warnings — people get used to them and stop reading. Protocol errors later turn into insurance remarks.'
+      'A network glitch or an accidentally closed browser — and an unfinished protocol has to be retyped.'
     ],
     'erm.a': [
-      'Built the persona “Dr. Ivanov” — a district GP, 38, 12 years in medicine, a confident PC user, working on a 22″ 1440×900 monitor with an e-signature token.',
-      'Broke the visit down by minutes: the goal is no more than 3–5 minutes of typing, leaving 12–15 minutes for the exam and conversation. The doctor takes blood pressure etc. without turning away from the patient for long.',
-      'Listed 5 pains: clicks and tab switching, fear of losing data, detail overload, slow search for BP and lab trends in the record, risk of prescribing errors.',
-      'Defined what helps: colour-coded alerts (allergy, BP > 140/90), exam templates in 1–2 clicks, a clear “filled / draft / ready to sign” status and no extra navigation.',
-      'Wrote a reference scenario: “I open the visit and in 3 seconds see the penicillin allergy → note complaints and pick a template → BP 150/90 gets highlighted → ICD-10 and a safe drug in two clicks → Ctrl+Enter”.'
+      'Talked to three GPs I know from outpatient clinics (40-minute calls) and sat in on one visit as an observer — with the doctor’s and patient’s consent.',
+      'Had them walk me through their current systems and read doctors’ complaints in professional chats and forums.',
+      'Turned it into a persona: a district GP, ~20 patients a day, a confident PC user with no patience for cluttered UI.',
+      'Key takeaway: typing should take no more than 3–5 of the 15–20 minutes, and the pains are tab hopping, fear of losing text, slow search for BP and labs, and prescribing errors.'
     ],
     'erm.s': [
-      'One three-column screen for 1440×900: patient and navigation through 7 protocol sections with progress on the left, the protocol in the middle, record, labs and templates on the right. No page switching.',
-      'Allergies and chronic conditions are pinned in the patient card and repeated as a red alert in the protocol — visible in the first seconds.',
-      'Templates — “Hypertension: standard exam”, “Normal findings”, “Diet No. 10” — fill sections in one click; the doctor only fine-tunes.',
-      'Deviations are highlighted right in the field: BP ≥ 140/90 turns orange with an arrow. BP trend is a chart in the Labs tab — no scrolling through old entries.',
-      'Automatic safety check: each prescription is matched against allergies. A penicillin-group drug is blocked before signing.',
-      'Autosave and a “Network problem” modal that keeps a draft — no text is lost. Signing is Ctrl+Enter with confirmation, and empty required sections are flagged before signing.',
-      'Handoff: documented every state for developers — filled / in progress / empty, validation errors, prescription conflict, signing, network-failure and success modals.'
+      'Everything on one screen: patient and protocol sections, the protocol itself, the record with labs and templates.',
+      'The allergy is visible in the first seconds — in the patient card and as a red alert in the protocol.',
+      'Exam templates fill sections in one click; the doctor only edits.',
+      'High blood pressure is highlighted right in the field, the trend is a chart under Labs.',
+      'Prescriptions are checked against allergies automatically: a dangerous drug is blocked before signing.',
+      'Autosave and a draft on network failure; e-signing with Ctrl+Enter, empty sections flagged in advance.',
+      'Documented every state for developers: sections, errors, prescription conflict and modals.'
     ],
     'erm.r': [
       'Protocol entry takes <mark class="kpi">3–5 minutes</mark> instead of most of the visit — the rest of the time the doctor looks at the patient.',
@@ -2009,10 +2003,10 @@ applyLang(lang);
     let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
     const fallback = () => { host.innerHTML = '<div class="ps-fallback" aria-hidden="true">🧑‍⚕️</div>'; };
     if (!ok) return fallback();
-    import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').then(THREE => build(THREE)).catch(fallback);
+    Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'), import((document.body.dataset.base || '') + 'assets/erm/doctor.js')]).then(([THREE, D]) => build(THREE, D)).catch(fallback);
   }
 
-  function build(THREE) {
+  function build(THREE, D) {
     const W = () => host.clientWidth, H = () => host.clientHeight;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W(), H());
@@ -2026,66 +2020,15 @@ applyLang(lang);
     const rim = new THREE.DirectionalLight(0xC6FF00, 1.4); rim.position.set(-4, 3, -3); scene.add(rim);
 
     const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: 0 }, o || {}));
-    const mat = { coat: M(0xF7F8FA, { roughness: .75 }), scrub: M(0x3B6FD8), pants: M(0x253A6B), shoe: M(0x1A1A1F), skin: M(0xF1C7A5, { roughness: .8 }), hair: M(0x3A2A22, { roughness: .9 }), dark: M(0x15161A), metal: M(0xBFC5CF, { metalness: .8, roughness: .25 }), tube: M(0x2B2D33, { roughness: .4 }), lime: M(0xC6FF00, { emissive: 0x6a8a00, emissiveIntensity: .35 }), tab: M(0x1E2230), screen: M(0x2A4BD7, { emissive: 0x2A4BD7, emissiveIntensity: .5 }) };
+    const mat = { lime: M(0xC6FF00, { emissive: 0x6a8a00, emissiveIntensity: .35 }) };
+    const ch = D.buildDoctor(THREE), doc = ch.root, head = ch.head, armL = ch.armR.sh;   // the free hand waves; the other keeps the thumbs-up
+    scene.add(doc);
     const mesh = (g, m, x, y, z, p) => { const o = new THREE.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); (p || doc).add(o); return o; };
-    const doc = new THREE.Group(); scene.add(doc);
-
-    // legs + shoes
-    [-.2, .2].forEach(x => {
-      mesh(new THREE.CapsuleGeometry(.15, .62, 6, 14), mat.pants, x, .52, 0);
-      const s = mesh(new THREE.BoxGeometry(.26, .14, .44), mat.shoe, x, .07, .06); s.geometry.translate(0, 0, 0);
-    });
-    // scrub torso + lab coat (open front)
-    mesh(new THREE.CylinderGeometry(.42, .44, 1.0, 28), mat.scrub, 0, 1.45, 0);
-    const coat = mesh(new THREE.CylinderGeometry(.5, .64, 1.28, 32, 1, true, Math.PI * .12, Math.PI * 1.76), mat.coat, 0, 1.3, 0);
-    coat.material.side = THREE.DoubleSide;
-    mesh(new THREE.SphereGeometry(.5, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat.coat, 0, 1.92, 0).scale.set(1, .42, .92);
-    // lapels
-    [-1, 1].forEach(s => { const l = mesh(new THREE.BoxGeometry(.1, .55, .04), mat.coat, s * .17, 1.72, .43); l.rotation.z = s * .38; l.rotation.x = -.12; });
-    // pockets + badge
-    mesh(new THREE.BoxGeometry(.2, .16, .03), mat.coat, -.3, 1.05, .52).rotation.y = -.35;
-    mesh(new THREE.BoxGeometry(.2, .16, .03), mat.coat, .3, 1.05, .52).rotation.y = .35;
-    const badge = mesh(new THREE.BoxGeometry(.18, .11, .02), mat.lime, .3, 1.62, .45); badge.rotation.y = .32;
-    mesh(new THREE.CylinderGeometry(.012, .012, .2, 6), M(0x2A4BD7), -.3, 1.62, .47).rotation.z = .08;
-    // neck + head
-    mesh(new THREE.CylinderGeometry(.13, .15, .2, 16), mat.skin, 0, 2.05, 0);
-    const head = new THREE.Group(); head.position.set(0, 2.42, 0); doc.add(head);
-    mesh(new THREE.SphereGeometry(.36, 32, 24), mat.skin, 0, 0, 0, head).scale.set(1, 1.08, 1);
-    const hair = mesh(new THREE.SphereGeometry(.38, 32, 20, 0, Math.PI * 2, 0, Math.PI * .52), mat.hair, 0, .04, -.02, head); hair.scale.set(1.02, 1.02, 1.04); hair.rotation.x = -.22;
-    [-1, 1].forEach(s => {
-      mesh(new THREE.SphereGeometry(.07, 12, 10), mat.skin, s * .36, -.02, 0, head);
-      mesh(new THREE.SphereGeometry(.04, 12, 10), mat.dark, s * .13, .03, .325, head);
-      const g = mesh(new THREE.TorusGeometry(.1, .016, 8, 28), mat.dark, s * .13, .03, .35, head);
-      mesh(new THREE.BoxGeometry(.14, .02, .02), mat.dark, s * .3, .05, .26, head).rotation.y = s * -1.2;
-      const brow = mesh(new THREE.BoxGeometry(.12, .025, .03), mat.hair, s * .13, .17, .33, head); brow.rotation.z = s * -.12;
-    });
-    mesh(new THREE.BoxGeometry(.08, .018, .02), mat.dark, 0, .04, .36, head);
-    mesh(new THREE.SphereGeometry(.045, 12, 10), mat.skin, 0, -.04, .37, head);
-    const smile = mesh(new THREE.TorusGeometry(.08, .014, 6, 20, Math.PI), M(0x9A4A3A), 0, -.13, .33, head); smile.rotation.z = Math.PI;
-    // stethoscope
-    const st = mesh(new THREE.TorusGeometry(.3, .025, 10, 40, Math.PI * 1.15), mat.tube, 0, 1.92, .05); st.rotation.set(Math.PI / 2 - .25, 0, Math.PI * -.07 - Math.PI * .5 + Math.PI * .5);
-    st.rotation.z = Math.PI * 1.43;
-    const lead = mesh(new THREE.CylinderGeometry(.02, .02, .55, 8), mat.tube, -.2, 1.55, .44); lead.rotation.z = .12;
-    mesh(new THREE.CylinderGeometry(.08, .08, .04, 20), mat.metal, -.23, 1.26, .46).rotation.x = Math.PI / 2;
-    // arms (pivot at shoulder)
-    const arm = side => {
-      const p = new THREE.Group(); p.position.set(side * .6, 1.86, 0); doc.add(p);
-      mesh(new THREE.CapsuleGeometry(.13, .62, 6, 14), mat.coat, 0, -.4, 0, p);
-      mesh(new THREE.SphereGeometry(.1, 14, 12), mat.skin, 0, -.86, 0, p);
-      p.rotation.z = side * .14; return p;
-    };
-    const armL = arm(-1), armR = arm(1);
-    // tablet in the right hand
-    const tab = new THREE.Group(); tab.position.set(0, -.86, .12); armR.add(tab);
-    mesh(new THREE.BoxGeometry(.34, .46, .03), mat.tab, 0, 0, 0, tab);
-    mesh(new THREE.BoxGeometry(.3, .4, .01), mat.screen, 0, 0, .02, tab);
-    tab.rotation.set(-.5, 0, -.1);
-    armR.rotation.x = -.7;
     // pedestal
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, .14, 48), M(0x1C1D21, { roughness: .35, metalness: .3 })); ped.position.y = -.07; scene.add(ped);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.08, .025, 8, 64), mat.lime); ring.rotation.x = Math.PI / 2; ring.position.y = 0.0; scene.add(ring);
     // floating "+" cross
-    const cross = new THREE.Group(); cross.position.set(.95, 2.45, -.5); scene.add(cross);
+    const cross = new THREE.Group(); cross.position.set(1.05, 2.75, -.5); scene.add(cross);
     mesh(new THREE.BoxGeometry(.28, .09, .09), mat.lime, 0, 0, 0, cross); mesh(new THREE.BoxGeometry(.09, .28, .09), mat.lime, 0, 0, 0, cross);
 
     // interaction: drag to rotate, inertia, idle auto-spin
@@ -2107,10 +2050,10 @@ applyLang(lang);
       if (!reduce) {
         doc.position.y = Math.sin(T * 2) * .03;
         head.rotation.y = Math.sin(T * .8) * .18; head.rotation.x = Math.sin(T * 1.3) * .04;
-        armL.rotation.x = Math.sin(T * 1.6) * .06;
-        cross.rotation.y += dt * 1.4; cross.position.y = 2.45 + Math.sin(T * 1.8) * .08;
+        armL.rotation.x = Math.sin(T * 1.6) * .05;
+        cross.rotation.y += dt * 1.4; cross.position.y = 2.75 + Math.sin(T * 1.8) * .08;
       }
-      if (waving > 0) { waving -= dt; armL.rotation.z = -2.5 + Math.sin(T * 14) * .35; armL.rotation.x = 0; } else armL.rotation.z += (-.14 - armL.rotation.z) * .15;
+      if (waving > 0) { waving -= dt; armL.rotation.z = 2.6 + Math.sin(T * 14) * .35; } else armL.rotation.z += (.1 - armL.rotation.z) * .15;
       renderer.render(scene, cam);
       raf = requestAnimationFrame(loop);
     }
@@ -2119,8 +2062,8 @@ applyLang(lang);
     const rs = () => {
       renderer.setSize(W(), H()); cam.aspect = W() / H();
       const tn = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-      const d = Math.max(2.35 / tn, 1.45 / (tn * cam.aspect));
-      cam.position.set(0, 1.9, d); cam.lookAt(0, 1.05, 0); cam.updateProjectionMatrix();
+      const d = Math.max(2.45 / tn, 1.45 / (tn * cam.aspect));
+      cam.position.set(0, 2.0, d); cam.lookAt(0, 1.2, 0); cam.updateProjectionMatrix();
     };
     rs();
     if ('ResizeObserver' in window) new ResizeObserver(rs).observe(host); else addEventListener('resize', rs);
