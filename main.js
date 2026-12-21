@@ -121,10 +121,9 @@ const I18N = {
       'Сбой сети или случайно закрытый браузер — и незаконченный протокол приходится набирать заново.'
     ],
     'erm.a': [
-      'Поговорил с тремя знакомыми терапевтами из поликлиник (созвоны по 40 минут) и посидел на одном приёме наблюдателем — с согласия врача и пациента.',
-      'Разобрал вслух, как они работают в своих МИС, и почитал жалобы врачей в профильных чатах и на форумах.',
-      'Собрал из этого персону: участковый терапевт, ~20 пациентов в день, уверенный пользователь ПК, но без терпения к перегруженному интерфейсу.',
-      'Главный вывод: на ввод нужно тратить не больше 3–5 минут из 15–20, а боли — клики между вкладками, страх потерять текст, долгий поиск давления и анализов, риск ошибки в назначениях.'
+      'Поговорил с тремя знакомыми терапевтами из поликлиник.',
+      'Почитал жалобы врачей в профильных чатах и на форумах.',
+      'Собрал из этого персону: участковый терапевт, ~20 пациентов в день, уверенный пользователь ПК, но без терпения к перегруженному интерфейсу.'
     ],
     'erm.s': [
       'Всё на одном экране: пациент и разделы протокола, сам протокол, медкарта с анализами и шаблонами.',
@@ -390,10 +389,9 @@ const I18N = {
       'A network glitch or an accidentally closed browser — and an unfinished protocol has to be retyped.'
     ],
     'erm.a': [
-      'Talked to three GPs I know from outpatient clinics (40-minute calls) and sat in on one visit as an observer — with the doctor’s and patient’s consent.',
-      'Had them walk me through their current systems and read doctors’ complaints in professional chats and forums.',
-      'Turned it into a persona: a district GP, ~20 patients a day, a confident PC user with no patience for cluttered UI.',
-      'Key takeaway: typing should take no more than 3–5 of the 15–20 minutes, and the pains are tab hopping, fear of losing text, slow search for BP and labs, and prescribing errors.'
+      'Talked to three GPs I know from outpatient clinics.',
+      'Read doctors’ complaints in professional chats and forums.',
+      'Turned it into a persona: a district GP, ~20 patients a day, a confident PC user with no patience for cluttered UI.'
     ],
     'erm.s': [
       'Everything on one screen: patient and protocol sections, the protocol itself, the record with labs and templates.',
