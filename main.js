@@ -112,6 +112,64 @@ const I18N = {
       'Согласование: подтверждение заработка одной кнопкой — операционная защита от споров по выплатам комиссионных.'
     ],
     'pe.altProfile': 'Профиль партнёра с заработком за год', 'pe.altEarn': 'Экран «Заработок» с аналитикой по кварталам',
+    'erm.title': 'Электронное рабочее место врача', 'erm.company': 'Медицинская система с нуля', 'erm.status': 'Handoff to dev', 'erm.tags': 'HealthTech · B2B · Web',
+    'erm.hook': 'ЭРМ терапевта на приёме пациента: протокол, медкарта и назначения на одном экране — чтобы врач смотрел на пациента, а не в монитор',
+    'erm.hint': 'Всё живое: заполняйте разделы, найдите код МКБ-10, примените шаблон, добавьте назначение и подпишите протокол',
+    'erm.p': [
+      'На приём у участкового терапевта — <mark class="kpi">15–20 минут</mark>, а 18–22 пациента в день не оставляют запаса. Большая часть времени уходит не на пациента, а на набор текста в МИС.',
+      'Критичные факты прячутся в истории болезни: аллергию на препарат легко пропустить и назначить лекарство с аллергеном.',
+      'Сбой сети или случайно закрытый браузер — и незаконченный протокол приходится набирать заново.'
+    ],
+    'erm.a': [
+      'Поговорил с тремя знакомыми терапевтами из поликлиник.',
+      'Почитал жалобы врачей в профильных чатах и на форумах.',
+      'Собрал из этого персону: участковый терапевт, ~20 пациентов в день, уверенный пользователь ПК, но без терпения к перегруженному интерфейсу.'
+    ],
+    'erm.s': [
+      'Всё на одном экране: пациент и разделы протокола, сам протокол, медкарта с анализами и шаблонами.',
+      'Аллергия видна в первые секунды — в карточке пациента и красным алертом в протоколе.',
+      'Шаблоны осмотра заполняют разделы в один клик, врач только правит.',
+      'Высокое давление подсвечивается прямо в поле, динамика — графиком в «Анализах».',
+      'Назначения автоматически сверяются с аллергиями: опасный препарат блокируется до подписи.',
+      'Автосохранение и черновик при сбое сети; подпись ЭП по Ctrl+Enter, пустые разделы подсвечиваются заранее.',
+      'Для разработки описал все состояния: разделы, ошибки, конфликт назначений и модалки.'
+    ],
+    'erm.r': [
+      'Ввод протокола — <mark class="kpi">3–5 минут</mark> вместо большей части приёма: остальное время врач смотрит на пациента.',
+      '<mark class="kpi">0</mark> назначений с аллергеном: конфликт ловится до подписи, а не на приёме у аллерголога.',
+      'Ни одного потерянного протокола при сбое сети или закрытой вкладке.',
+      'Меньше замечаний ОМС/ДМС: протокол нельзя подписать с пустыми обязательными разделами.'
+    ],
+    'erm.personaTitle': 'Персона', 'erm.p3d': '3D-модель врача — можно покрутить', 'erm.drag': '⟲ Покрути меня',
+    'erm.pName': 'Др. Иванов И.И.', 'erm.pClass': 'Класс: врач-терапевт участковый · амбулаторное отделение',
+    'erm.sAge': 'лет', 'erm.sExp': 'лет в медицине', 'erm.sPat': 'пациента в день', 'erm.sMin': 'минут на приём',
+    'erm.b1': 'Цифровая грамотность', 'erm.b1v': 'уверенный', 'erm.b2': 'Терпимость к перегруженному UI', 'erm.b2v': 'почти ноль', 'erm.b3': 'Время на ввод в МИС', 'erm.b3v': 'цель ≤ 3–5 мин',
+    'erm.inv': 'Инвентарь', 'erm.i1': 'Монитор 22″', 'erm.i2': 'Клавиатура', 'erm.i2s': 'и мышь', 'erm.i3': 'Токен ЭЦП', 'erm.i3s': 'для подписи', 'erm.i4': 'Тонометр', 'erm.i4s': 'осмотр на приёме',
+    'erm.quests': 'Квесты приёма',
+    'erm.q': [
+      'Собрать анамнез и не упустить критичное (аллергии)',
+      'Уложиться в 3–5 минут ввода текста в МИС',
+      'Выписать назначения без противопоказаний',
+      'Подписать протокол ЭП без замечаний ОМС/ДМС'
+    ],
+    'erm.debuffs': 'Дебаффы · боли', 'erm.buffs': 'Баффы · что помогает',
+    'erm.deb': [
+      ['Слишком много кликов', 'Карта, протокол и назначения — на одном экране'],
+      ['Страх потерять данные', 'Автосохранение и черновик при сбое сети'],
+      ['Перегруз деталями', 'Только нужные поля и один алерт на риск'],
+      ['Долгий поиск в медкарте', 'Динамика АД графиком во вкладке «Анализы»'],
+      ['Риск ошибки в лекарствах', 'Автоконтроль назначений против аллергий']
+    ],
+    'erm.buf': [
+      ['Считываемость', 'Цветовые алерты: аллергия, АД > 140/90'],
+      ['Шаблоны', 'Типовой осмотр в 1–2 клика'],
+      ['Прозрачный статус', 'Прогресс: что заполнено, что в черновике, что готово'],
+      ['Без переходов', 'Всё на одном рабочем столе']
+    ],
+    'erm.tipDef': 'Нажмите на дебафф — покажу, чем дизайн его контрит',
+    'erm.counter': 'Контр-решение',
+    'erm.say': ['Открываю приём и за 3 секунды вижу аллергию на пенициллин', 'Пока пациент рассказывает — отмечаю жалобы и выбираю шаблон', 'Забиваю АД 150/90 — система подсвечивает', 'В два клика МКБ-10, безопасный препарат и Ctrl+Enter'],
+    'erm.questDone': 'Приём завершён! +100 XP',
     'concepts': 'Концепты', 'gi.title': 'Go Invest', 'gi.status': 'Концепт', 'gi.tags': 'FinTech · B2C · Mobile',
     'gi.hook': 'Концепт инвест-приложения для новичков: готовые коллекции идей и мини-тест, который за 3 вопроса подбирает коллекцию под риск-профиль',
     'h.idea': 'Идея', 'h.hyp': 'Гипотезы',
@@ -230,7 +288,7 @@ const I18N = {
       'Дополнял и документировал библиотеку компонентов.'
     ],
 
-    connect: 'Давай знакомиться'
+    connect: 'Газ знакомиться'
   },
 
   en: {
@@ -322,6 +380,64 @@ const I18N = {
       'Agreement: confirming earnings with one tap — operational protection from commission payout disputes.'
     ],
     'pe.altProfile': 'Partner profile with yearly earnings', 'pe.altEarn': 'Earnings screen with quarterly analytics',
+    'erm.title': 'Doctor’s electronic workstation', 'erm.company': 'Medical system from scratch', 'erm.status': 'Handoff to dev', 'erm.tags': 'HealthTech · B2B · Web',
+    'erm.hook': 'A GP’s workstation for the patient visit: protocol, medical record and prescriptions on one screen — so the doctor looks at the patient, not the monitor',
+    'erm.hint': 'Everything is live: fill in sections, look up an ICD-10 code, apply a template, add a prescription and sign the protocol',
+    'erm.p': [
+      'A GP visit lasts <mark class="kpi">15–20 minutes</mark>, and 18–22 patients a day leave no slack. Most of that time goes into typing into the medical information system, not into the patient.',
+      'Critical facts hide in the history: a drug allergy is easy to miss, and a drug with the allergen gets prescribed.',
+      'A network glitch or an accidentally closed browser — and an unfinished protocol has to be retyped.'
+    ],
+    'erm.a': [
+      'Talked to three GPs I know from outpatient clinics.',
+      'Read doctors’ complaints in professional chats and forums.',
+      'Turned it into a persona: a district GP, ~20 patients a day, a confident PC user with no patience for cluttered UI.'
+    ],
+    'erm.s': [
+      'Everything on one screen: patient and protocol sections, the protocol itself, the record with labs and templates.',
+      'The allergy is visible in the first seconds — in the patient card and as a red alert in the protocol.',
+      'Exam templates fill sections in one click; the doctor only edits.',
+      'High blood pressure is highlighted right in the field, the trend is a chart under Labs.',
+      'Prescriptions are checked against allergies automatically: a dangerous drug is blocked before signing.',
+      'Autosave and a draft on network failure; e-signing with Ctrl+Enter, empty sections flagged in advance.',
+      'Documented every state for developers: sections, errors, prescription conflict and modals.'
+    ],
+    'erm.r': [
+      'Protocol entry takes <mark class="kpi">3–5 minutes</mark> instead of most of the visit — the rest of the time the doctor looks at the patient.',
+      '<mark class="kpi">0</mark> prescriptions with an allergen: the conflict is caught before signing, not at the allergist’s.',
+      'No lost protocols after a network failure or a closed tab.',
+      'Fewer insurance remarks: a protocol can’t be signed with empty required sections.'
+    ],
+    'erm.personaTitle': 'Persona', 'erm.p3d': '3D doctor model — drag to rotate', 'erm.drag': '⟲ Spin me',
+    'erm.pName': 'Dr. Ivanov I.I.', 'erm.pClass': 'Class: district GP · outpatient department',
+    'erm.sAge': 'years old', 'erm.sExp': 'years in medicine', 'erm.sPat': 'patients a day', 'erm.sMin': 'minutes per visit',
+    'erm.b1': 'Digital literacy', 'erm.b1v': 'confident', 'erm.b2': 'Tolerance for cluttered UI', 'erm.b2v': 'close to zero', 'erm.b3': 'Time spent typing', 'erm.b3v': 'goal ≤ 3–5 min',
+    'erm.inv': 'Inventory', 'erm.i1': '22″ monitor', 'erm.i2': 'Keyboard', 'erm.i2s': 'and mouse', 'erm.i3': 'E-sign token', 'erm.i3s': 'for signing', 'erm.i4': 'BP monitor', 'erm.i4s': 'exam at the visit',
+    'erm.quests': 'Visit quests',
+    'erm.q': [
+      'Take the history without missing anything critical (allergies)',
+      'Keep typing within 3–5 minutes',
+      'Prescribe without contraindications',
+      'Sign the protocol with no insurance remarks'
+    ],
+    'erm.debuffs': 'Debuffs · pains', 'erm.buffs': 'Buffs · what helps',
+    'erm.deb': [
+      ['Too many clicks', 'Record, protocol and prescriptions on one screen'],
+      ['Fear of losing data', 'Autosave and a draft on network failure'],
+      ['Detail overload', 'Only the fields needed and one alert per risk'],
+      ['Slow record search', 'BP trend as a chart in the Labs tab'],
+      ['Prescribing risk', 'Automatic check of prescriptions against allergies']
+    ],
+    'erm.buf': [
+      ['Scannability', 'Colour alerts: allergy, BP > 140/90'],
+      ['Templates', 'Standard exam in 1–2 clicks'],
+      ['Clear status', 'Progress: what’s filled, what’s a draft, what’s ready'],
+      ['No page hopping', 'Everything on one desk']
+    ],
+    'erm.tipDef': 'Tap a debuff — I’ll show how the design counters it',
+    'erm.counter': 'Counter',
+    'erm.say': ['I open the visit and in 3 seconds see the penicillin allergy', 'While the patient talks, I note complaints and pick a template', 'I type BP 150/90 — the system highlights it', 'ICD-10 and a safe drug in two clicks, then Ctrl+Enter'],
+    'erm.questDone': 'Visit complete! +100 XP',
     'concepts': 'Concepts', 'gi.title': 'Go Invest', 'gi.status': 'Concept', 'gi.tags': 'FinTech · B2C · Mobile',
     'gi.hook': 'An investing app concept for beginners: ready-made idea collections and a 3-question mini-quiz that matches a collection to your risk profile',
     'h.idea': 'Idea', 'h.hyp': 'Hypotheses',
@@ -491,6 +607,7 @@ function applyLang(next) {
   document.title = tk ? d[tk] + ' — ' + (lang === 'en' ? 'Konstantin' : 'Константин') : (lang === 'en' ? 'Konstantin' : 'Константин') + ' — Product Designer';
   store.set('lang', lang);
   if (window.renderProgress) window.renderProgress();
+  if (window.renderErmPersona) window.renderErmPersona();
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 
@@ -1577,3 +1694,376 @@ document.querySelectorAll('.us[data-us]').forEach(function (root) {
 
 /* ---------- Init ---------- */
 applyLang(lang);
+
+/* =========================================================
+   ЭРМ врача — live protocol prototype
+   ========================================================= */
+(function () {
+  const erm = document.getElementById('erm'); if (!erm) return;
+  const vp = document.getElementById('erm-vp');
+  const $ = s => erm.querySelector(s), $$ = s => erm.querySelectorAll(s);
+  const R = r => erm.querySelector('[data-role="' + r + '"]');
+  const SEC = ['complaints', 'history', 'life', 'exam', 'diag', 'rx', 'rec'];
+  const NAMES = { complaints: 'Жалобы', history: 'Анамнез заболевания', life: 'Анамнез жизни', exam: 'Осмотр', diag: 'Диагноз', rx: 'Назначения', rec: 'Рекомендации' };
+  const DRUGS = {
+    peri: ['Периндоприл (Престариум)<br>5 мг', 'По 1 таб. утром натощак', 'Длительно'],
+    lab: ['Общий анализ крови +<br>Биохимия (липидограмма)', 'Процедурный кабинет<br>(Лаборатория)', 'Срочно'],
+    amlo: ['Амлодипин<br>5 мг', 'По 1 таб. вечером', 'Длительно'],
+    amox: ['Амоксициллин<br>500 мг', 'По 1 капс. 3 раза в день', '7 дней', true],
+    inda: ['Индапамид<br>2,5 мг', 'По 1 таб. утром', 'Длительно'],
+    ecg: ['ЭКГ в 12 отведениях', 'Кабинет функц. диагностики', 'Сегодня']
+  };
+  const INIT = { complaints: 'done', history: 'done', life: 'done', exam: 'part', diag: 'empty', rx: 'empty', rec: 'empty' };
+  const TXT = {};
+  $$('.e-card textarea').forEach(t => { TXT[t.closest('.e-card').dataset.sec] = t.value; });
+  let st, rx, signed, netFailed;
+  const card = s => erm.querySelector('.e-card[data-sec="' + s + '"]');
+  const hm = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+  // fit 1440×900 into the viewport
+  const fit = () => {
+    const W = vp.clientWidth, H = vp.clientHeight; if (!W) return;
+    const full = vp.classList.contains('is-full');
+    const k = full ? Math.min((W - 40) / 1440, (H - 40) / 900) : W / 1440;
+    erm.style.transform = 'scale(' + k + ')';
+    erm.style.left = full ? ((W - 1440 * k) / 2) + 'px' : '0';
+    erm.style.top = full ? ((H - 900 * k) / 2) + 'px' : '0';
+  };
+  fit(); addEventListener('resize', fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(vp);
+  const fullBtn = vp.querySelector('.erm-full-btn');
+  // fixed positioning breaks inside the blurred stage, so the viewport moves to <body> while fullscreen
+  const ph = document.createElement('div'); ph.className = 'erm-ph';
+  const setFull = on => {
+    if (on === vp.classList.contains('is-full')) return;
+    if (on) { ph.style.height = vp.offsetHeight + 'px'; vp.before(ph); document.body.appendChild(vp); }
+    else if (ph.parentNode) { ph.replaceWith(vp); }
+    vp.classList.toggle('is-full', on); document.documentElement.classList.toggle('erm-lock', on); fit();
+    if (on) erm.focus({ preventScroll: true });
+  };
+  fullBtn.addEventListener('click', () => setFull(!vp.classList.contains('is-full')));
+  vp.addEventListener('click', e => { if (e.target === vp && vp.classList.contains('is-full')) setFull(false); });
+
+  let tt = 0;
+  function toast(title, text, kind) {
+    const t = R('toast'); t.className = 'e-toast' + (kind ? ' is-' + kind : '');
+    t.innerHTML = '<span><b>' + title + '</b>' + (text || '') + '</span>';
+    requestAnimationFrame(() => t.classList.add('show'));
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+  const tick = () => { const d = new Date(); R('auto').textContent = hm() + ':' + String(d.getSeconds()).padStart(2, '0'); };
+
+  function renderRx() {
+    R('rx').innerHTML = rx.map((id, i) => { const d = DRUGS[id]; return '<tr class="' + (d[3] ? 'is-bad' : '') + '" data-i="' + i + '"><td>' + d[0] + '</td><td>' + d[1] + '</td><td>' + d[2] + '</td><td><button type="button" class="e-del" data-act="rx-del" aria-label="Удалить">🗑</button></td></tr>'; }).join('');
+    const bad = rx.some(id => DRUGS[id][3]), safe = R('safe');
+    safe.classList.toggle('is-bad', bad);
+    safe.innerHTML = bad
+      ? '<span><b>Конфликт: аллергия на пенициллин</b>Амоксициллин — препарат группы пенициллинов. Удалите назначение или выберите альтернативу.</span>'
+      : '<span><b>Автоматический контроль безопасности</b>Препараты группы Пенициллинов в назначениях НЕ обнаружены. Конфликтов не выявлено.</span>';
+    if (bad && st.rx === 'done') setSt('rx', 'part');
+  }
+  function setSt(s, v) {
+    st[s] = v; const c = card(s); c.dataset.st = v; c.classList.remove('is-err');
+    c.querySelector('.e-st').textContent = v === 'done' ? 'Заполнено' : v === 'part' ? 'Заполняется' : 'Не заполнено';
+    c.querySelector('.e-fill').textContent = v === 'done' ? 'Заполнено' : 'Заполнить';
+    const n = erm.querySelector('.e-nav [data-sec="' + s + '"]');
+    n.classList.toggle('is-done', v === 'done'); n.classList.toggle('is-part', v === 'part'); n.classList.remove('is-err');
+    const cnt = SEC.filter(k => st[k] === 'done').length;
+    R('cnt').textContent = cnt + ' из 7 заполнено';
+    tick();
+  }
+  function checkAd() {
+    const s = +R('sys').value, d = +R('dia').value;
+    R('ad').classList.toggle('is-high', s >= 140 || d >= 90);
+  }
+  function reset() {
+    st = {}; rx = ['peri', 'lab']; signed = false; netFailed = false;
+    $$('.e-card textarea').forEach(t => { t.value = TXT[t.closest('.e-card').dataset.sec] || ''; t.classList.remove('is-bad'); });
+    R('sys').value = 150; R('dia').value = 90; R('dx').value = ''; R('dx').classList.remove('is-bad');
+    R('al').classList.remove('is-hidden'); R('draft').textContent = 'Черновик'; R('draft').className = 'e-chip e-chip--draft';
+    $$('.e-tpl').forEach(t => t.classList.remove('is-used'));
+    SEC.forEach(s => setSt(s, INIT[s])); renderRx(); checkAd();
+    R('auto').textContent = '16:22:04'; R('saved').textContent = 'Черновик сохранен (16:22)';
+  }
+  function validate(s) {
+    const c = card(s);
+    if (s === 'diag' && !R('dx').value) { R('dx').classList.add('is-bad'); toast('Укажите код МКБ-10', 'Нажмите «МКБ-10» и выберите диагноз', 'bad'); return false; }
+    if (s === 'rx') { if (!rx.length) { toast('Нет назначений', 'Добавьте хотя бы одно назначение', 'bad'); return false; } if (rx.some(id => DRUGS[id][3])) { R('safe').classList.remove('is-bad'); void R('safe').offsetWidth; R('safe').classList.add('is-bad'); toast('Назначение заблокировано', 'Конфликт с аллергией пациента', 'bad'); return false; } }
+    const t = c.querySelector('textarea:not([data-role="x"])');
+    if (t && !t.value.trim()) { t.classList.add('is-bad'); t.focus(); toast('Раздел пустой', 'Заполните текст или примените шаблон', 'bad'); return false; }
+    return true;
+  }
+  function goSec(s) {
+    const c = card(s), center = R('center');
+    center.scrollTo({ top: c.offsetTop - 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $$('.e-nav button').forEach(b => b.classList.toggle('is-cur', b.dataset.sec === s));
+    c.classList.add('is-flash'); setTimeout(() => c.classList.remove('is-flash'), 1100);
+  }
+  function closeMenus(except) { $$('.e-menu').forEach(m => { if (m !== except) m.hidden = true; }); }
+  function modal(o) {
+    const ov = R('ov'), m = ov.firstElementChild;
+    m.classList.toggle('is-center', !!o.center);
+    R('mt').innerHTML = o.t; R('mp').innerHTML = o.p || ''; R('mp').hidden = !o.p;
+    R('ma').innerHTML = (o.a || []).map(a => '<button type="button" class="' + (a[2] || 'e-btn e-btn--pri') + '" data-m="' + a[0] + '">' + a[1] + '</button>').join('');
+    m.querySelector('.e-x').hidden = !!o.noX;
+    ov.hidden = false;
+  }
+  const closeModal = () => { R('ov').hidden = true; };
+  function saveDraft(local) {
+    R('saved').textContent = (local ? 'Черновик сохранён локально (' : 'Черновик сохранен (') + hm() + ')';
+    tick(); toast(local ? 'Черновик сохранён локально' : 'Черновик сохранён', local ? 'Текст не потерян. Сеть восстановлена — можно подписать снова' : 'Можно вернуться к протоколу в любой момент', local ? 'info' : '');
+  }
+  function sign() {
+    if (signed) { toast('Протокол уже подписан', '', 'info'); return; }
+    closeMenus();
+    const miss = SEC.filter(s => st[s] !== 'done');
+    if (miss.length) {
+      miss.forEach(s => { card(s).classList.add('is-err'); erm.querySelector('.e-nav [data-sec="' + s + '"]').classList.add('is-err'); });
+      toast('Нельзя подписать протокол', 'Заполните: ' + miss.map(s => NAMES[s]).join(', '), 'bad');
+      goSec(miss[0]); return;
+    }
+    modal({ t: 'Подписать ЭП', p: 'Вы действительно хотите подписать?', a: [['cancel', 'Отменить', 'e-txt'], ['sign', '🔑 Подписать ЭП']] });
+  }
+  function doSign() {
+    modal({ t: '<div class="e-spin"></div>Подписываем…', p: 'Токен ЭЦП: Иванов И.И.', center: true, noX: true });
+    setTimeout(() => {
+      if (!netFailed) {
+        netFailed = true;
+        modal({ t: 'Проблемы с сетью', p: 'Сохранить черновик без потери текста?', a: [['cancel', 'Отменить', 'e-txt'], ['local', 'Сохранить черновик']] });
+      } else {
+        signed = true; R('draft').textContent = 'Подписан ЭП'; R('draft').className = 'e-chip e-chip--signed';
+        modal({ t: '<div class="e-ok">✓</div>Протокол подписан', p: 'Документ отправлен в МИС · ' + hm(), a: [['sched', 'К расписанию']], center: true });
+      }
+    }, 1100);
+  }
+  function showSched(on) {
+    const sc = R('sched'); sc.hidden = !on;
+    const slot = R('slot');
+    if (signed && slot.classList.contains('is-cur')) {
+      slot.classList.remove('is-cur'); slot.classList.add('is-done'); slot.querySelector('button, em').outerHTML = '<em>Принят ✓</em>';
+      const nx = slot.nextElementSibling; nx.classList.add('is-cur'); nx.querySelector('em').outerHTML = '<button type="button" class="e-btn e-btn--ol" data-act="restart">↺ Пройти сценарий заново</button>';
+    }
+  }
+
+  erm.addEventListener('click', e => {
+    const b = e.target.closest('button, .e-rec, li'); if (!b || !erm.contains(b)) { closeMenus(); return; }
+    const act = b.dataset.act;
+    if (!b.closest('.e-menu') && act !== 'mkb' && act !== 'rx-add') closeMenus();
+    if (b.dataset.sec && b.closest('.e-nav')) return goSec(b.dataset.sec);
+    if (b.dataset.tab) {
+      $$('.e-tabs button').forEach(x => x.classList.toggle('is-on', x === b));
+      $$('.e-pane').forEach(p => p.classList.toggle('is-on', p.dataset.pane === b.dataset.tab));
+      return;
+    }
+    if (b.classList.contains('e-rec')) return b.classList.toggle('is-open');
+    if (b.dataset.code) {
+      R('dx').value = b.textContent; R('dx').classList.remove('is-bad'); closeMenus();
+      if (st.diag !== 'done') setSt('diag', 'part');
+      toast('Диагноз выбран', b.dataset.code + ' добавлен в протокол');
+      return;
+    }
+    if (b.dataset.rx) {
+      closeMenus(); rx.push(b.dataset.rx); renderRx();
+      const tr = R('rx').lastElementChild; if (tr) tr.classList.add('is-new');
+      { const c = R('center'), sf = R('safe'), y = sf.offsetTop + sf.offsetHeight + 70 - c.clientHeight; if (y > c.scrollTop) c.scrollTo({ top: y, behavior: 'smooth' }); }
+      if (DRUGS[b.dataset.rx][3]) toast('Опасное назначение!', 'Амоксициллин относится к пенициллинам — у пациента аллергия', 'bad');
+      else { if (st.rx === 'done') setSt('rx', 'part'); toast('Назначение добавлено', 'Проверено: конфликтов с аллергиями нет'); }
+      return;
+    }
+    if (b.dataset.tpl) {
+      const k = b.dataset.tpl; b.closest('.e-tpl').classList.add('is-used');
+      if (k === 'ag') {
+        R('exam-t').value = TXT.exam + ' АД 150/90 мм рт. ст. на обеих руках.';
+        R('sys').value = 150; R('dia').value = 90; checkAd(); setSt('exam', 'done');
+        R('rec-t').value = 'Контроль АД утром и вечером с ведением дневника. Ограничение соли до 5 г/сут, отказ от курения и алкоголя. Аэробная нагрузка 30 мин/день. Повторный приём через 2 недели.';
+        setSt('rec', 'done'); toast('Шаблон применён', 'Данные подставлены в «Осмотр» и «Рекомендации»'); goSec('exam');
+      } else if (k === 'norm') {
+        R('exam-t').value = 'Общее состояние удовлетворительное. Дыхание везикулярное, хрипов нет, ЧДД 16. Тоны сердца ясные, ритмичные, шумов нет. Живот мягкий, безболезненный.';
+        setSt('exam', 'done'); toast('Шаблон применён', 'Нормальные показатели подставлены в «Осмотр»'); goSec('exam');
+      } else {
+        R('rec-t').value = (R('rec-t').value ? R('rec-t').value + '\n' : '') + 'Диета Стол №10: ограничение соли до 5 г/сут, жидкости до 1,2 л, исключить жирное, жареное, крепкий чай и кофе.';
+        setSt('rec', 'done'); toast('Шаблон применён', 'Рекомендации по диете добавлены'); goSec('rec');
+      }
+      return;
+    }
+    if (b.dataset.m) {
+      const m = b.dataset.m;
+      if (m === 'cancel') closeModal();
+      else if (m === 'sign') doSign();
+      else if (m === 'local') { closeModal(); saveDraft(true); }
+      else if (m === 'reset') { closeModal(); reset(); R('center').scrollTo({ top: 0 }); toast('Протокол сброшен', 'Вернули исходное состояние', 'info'); }
+      else if (m === 'sched') { closeModal(); showSched(true); }
+      return;
+    }
+    switch (act) {
+      case 'al-close': R('al').classList.add('is-hidden'); break;
+      case 'fill': {
+        const s = b.closest('.e-card').dataset.sec;
+        if (st[s] === 'done') { setSt(s, 'part'); const t = card(s).querySelector('textarea'); if (t) t.focus(); }
+        else if (validate(s)) setSt(s, 'done');
+        break;
+      }
+      case 'mkb': { const m = R('mkb'); closeMenus(m); m.hidden = !m.hidden; break; }
+      case 'rx-add': { const m = R('rxm'); closeMenus(m); m.hidden = !m.hidden; break; }
+      case 'rx-del': { const i = +b.closest('tr').dataset.i; rx.splice(i, 1); renderRx(); if (st.rx === 'done') setSt('rx', 'part'); toast('Назначение удалено', ''); break; }
+      case 'schedule': showSched(true); break;
+      case 'open': showSched(false); break;
+      case 'restart': {
+        const sc = R('sched'), slot = R('slot'), nx = slot.nextElementSibling;
+        slot.className = 'is-cur'; slot.querySelector('em').outerHTML = '<button type="button" class="e-btn e-btn--pri" data-act="open">Открыть приём</button>';
+        nx.className = ''; nx.querySelector('button').outerHTML = '<em>Ожидает</em>';
+        reset(); R('center').scrollTo({ top: 0 }); sc.hidden = true; break;
+      }
+      case 'reset': modal({ t: 'Сбросить протокол?', p: 'Несохранённые изменения будут потеряны.', a: [['cancel', 'Отменить', 'e-txt'], ['reset', 'Сбросить', 'e-btn e-btn--red']] }); break;
+      case 'print': toast('Отправлено на печать', 'Форма № 025/у · 1 экз.', 'info'); break;
+      case 'draft': saveDraft(false); break;
+      case 'sign': sign(); break;
+      case 'm-close': closeModal(); break;
+    }
+  });
+  erm.addEventListener('input', e => {
+    const t = e.target, c = t.closest('.e-card'); if (!c) return;
+    t.classList.remove('is-bad');
+    if (t.dataset.role === 'sys' || t.dataset.role === 'dia') { t.value = t.value.replace(/\D/g, ''); checkAd(); }
+    const s = c.dataset.sec;
+    if (st[s] === 'done') setSt(s, 'part'); else if (st[s] === 'empty' && t.value.trim()) setSt(s, 'part');
+  });
+  // hotkeys: only while the prototype is in focus or under the pointer
+  let hover = false;
+  vp.addEventListener('pointerenter', () => { hover = true; }); vp.addEventListener('pointerleave', () => { hover = false; });
+  document.addEventListener('keydown', e => {
+    const active = vp.classList.contains('is-full') || hover || erm.contains(document.activeElement);
+    if (e.key === 'Escape' && vp.classList.contains('is-full')) { if (!R('ov').hidden) closeModal(); else setFull(false); return; }
+    if (!active || !(e.ctrlKey || e.metaKey)) return;
+    if (e.key === 's' || e.key === 'S' || e.key === 'ы') { e.preventDefault(); saveDraft(false); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!R('ov').hidden && R('ma').querySelector('[data-m="sign"]')) doSign(); else sign(); }
+  });
+  reset();
+})();
+
+/* =========================================================
+   ЭРМ — persona: RPG sheet + rotatable 3D doctor (three.js)
+   ========================================================= */
+(function () {
+  const sec = document.getElementById('persona'); if (!sec) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R = r => sec.querySelector('[data-role="' + r + '"]');
+  const t = k => I18N[lang][k];
+  const qDone = new Set(), cured = new Set(); let sel = -1;
+
+  function burst(el, txt) {
+    const r = el.getBoundingClientRect(), b = document.createElement('span');
+    b.className = 'ps-burst'; b.textContent = txt; b.style.left = (r.right - 70) + 'px'; b.style.top = (r.top - 4) + 'px';
+    document.body.appendChild(b); setTimeout(() => b.remove(), 950);
+  }
+  function render() {
+    sec.querySelectorAll('.ps-quests li').forEach((li, i) => { li.classList.toggle('is-done', qDone.has(i)); li.tabIndex = 0; li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', String(qDone.has(i))); });
+    R('xp').textContent = (qDone.size * 25) + ' / 100 XP';
+    R('debuffs').innerHTML = t('erm.deb').map((d, i) => '<button type="button" class="ps-chip--bad' + (cured.has(i) ? ' is-cured' : '') + '" data-deb="' + i + '" aria-pressed="' + (sel === i) + '">' + d[0] + '</button>').join('');
+    R('buffs').innerHTML = t('erm.buf').map((d, i) => '<button type="button" class="ps-chip--good" data-buf="' + i + '">' + d[0] + '</button>').join('');
+    if (sel < 0) R('tip').textContent = t('erm.tipDef');
+  }
+  window.renderErmPersona = render;
+  sec.addEventListener('click', e => {
+    const li = e.target.closest('.ps-quests li');
+    if (li) {
+      const i = [...li.parentElement.children].indexOf(li);
+      if (qDone.has(i)) qDone.delete(i); else { qDone.add(i); burst(li, '+25 XP'); if (qDone.size === 4) setTimeout(() => { R('tip').innerHTML = '<b>🏆 ' + t('erm.questDone') + '</b>'; sel = 99; wave(); }, 250); }
+      render(); return;
+    }
+    const d = e.target.closest('[data-deb]');
+    if (d) { const i = +d.dataset.deb; sel = i; cured.add(i); const x = t('erm.deb')[i]; render(); R('tip').innerHTML = '<b>' + t('erm.counter') + ':</b> ' + x[1]; wave(); return; }
+    const g = e.target.closest('[data-buf]');
+    if (g) { const x = t('erm.buf')[+g.dataset.buf]; sel = 50; R('tip').innerHTML = '<b>' + x[0] + ':</b> ' + x[1]; render(); R('tip').innerHTML = '<b>' + x[0] + ':</b> ' + x[1]; return; }
+  });
+  sec.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ps-quests li')) { e.preventDefault(); e.target.click(); } });
+  render();
+
+  // speech bubble: types the reference scenario line by line
+  let line = 0, typing = 0;
+  function say() {
+    const lines = t('erm.say'), s = lines[line % lines.length], el = R('say'); let i = 0;
+    clearInterval(typing);
+    if (reduce) { el.textContent = s; } else typing = setInterval(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(typing); }, 28);
+    line++;
+  }
+
+  // ---------- 3D ----------
+  const host = document.getElementById('ps-3d'); let wave = () => {};
+  let started = false;
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !started) { started = true; say(); setInterval(say, 4800); init3d(); }
+    if (host._vis) host._vis(en.isIntersecting);
+  }), { rootMargin: '200px' });
+  io.observe(sec);
+
+  function init3d() {
+    let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+    const fallback = () => { host.innerHTML = '<div class="ps-fallback" aria-hidden="true">🧑‍⚕️</div>'; };
+    if (!ok) return fallback();
+    Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'), import((document.body.dataset.base || '') + 'assets/erm/doctor.js')]).then(([THREE, D]) => build(THREE, D)).catch(fallback);
+  }
+
+  function build(THREE, D) {
+    const W = () => host.clientWidth, H = () => host.clientHeight;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W(), H());
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    host.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, W() / H(), 0.1, 100);
+    cam.position.set(0, 1.35, 8.6); cam.lookAt(0, 1.15, 0);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f9a, 1.6));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xC6FF00, 1.4); rim.position.set(-4, 3, -3); scene.add(rim);
+
+    const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: 0 }, o || {}));
+    const mat = { lime: M(0xC6FF00, { emissive: 0x6a8a00, emissiveIntensity: .35 }) };
+    const ch = D.buildDoctor(THREE), doc = ch.root, head = ch.head, armL = ch.armR.sh;   // the free hand waves; the other keeps the thumbs-up
+    scene.add(doc);
+    const mesh = (g, m, x, y, z, p) => { const o = new THREE.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); (p || doc).add(o); return o; };
+    // pedestal
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, .14, 48), M(0x1C1D21, { roughness: .35, metalness: .3 })); ped.position.y = -.07; scene.add(ped);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.08, .025, 8, 64), mat.lime); ring.rotation.x = Math.PI / 2; ring.position.y = 0.0; scene.add(ring);
+    // floating "+" cross
+    const cross = new THREE.Group(); cross.position.set(1.05, 2.75, -.5); scene.add(cross);
+    mesh(new THREE.BoxGeometry(.28, .09, .09), mat.lime, 0, 0, 0, cross); mesh(new THREE.BoxGeometry(.09, .28, .09), mat.lime, 0, 0, 0, cross);
+
+    // interaction: drag to rotate, inertia, idle auto-spin
+    let rotY = -.5, vel = 0, drag = false, lx = 0, idle = 0, tilt = 0, waving = 0;
+    const stage = host.parentElement;
+    host.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; vel = 0; host.setPointerCapture(e.pointerId); stage.classList.add('was-dragged'); });
+    host.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; vel = dx * .012; rotY += vel; idle = 0; });
+    const up = () => { drag = false; }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+    host.addEventListener('dblclick', () => { wave(); });
+    wave = () => { waving = 1.6; };
+
+    let vis = true, raf = 0, last = performance.now(), T = 0;
+    host._vis = v => { vis = v; if (v && !raf) raf = requestAnimationFrame(loop); };
+    function loop(now) {
+      raf = 0; if (!vis) return;
+      const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+      if (!drag) { rotY += vel; vel *= .94; idle += dt; if (!reduce && idle > 1.5 && Math.abs(vel) < .002) rotY += dt * .35; }
+      doc.rotation.y = rotY; ring.rotation.z = rotY;
+      if (!reduce) {
+        doc.position.y = Math.sin(T * 2) * .03;
+        head.rotation.y = Math.sin(T * .8) * .18; head.rotation.x = Math.sin(T * 1.3) * .04;
+        armL.rotation.x = Math.sin(T * 1.6) * .05;
+        cross.rotation.y += dt * 1.4; cross.position.y = 2.75 + Math.sin(T * 1.8) * .08;
+      }
+      if (waving > 0) { waving -= dt; armL.rotation.z = 2.6 + Math.sin(T * 14) * .35; } else armL.rotation.z += (.1 - armL.rotation.z) * .15;
+      renderer.render(scene, cam);
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+    // keep the whole figure in frame whatever the stage proportions; leave room for the speech bubble below
+    const rs = () => {
+      renderer.setSize(W(), H()); cam.aspect = W() / H();
+      const tn = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+      const d = Math.max(2.45 / tn, 1.45 / (tn * cam.aspect));
+      cam.position.set(0, 2.0, d); cam.lookAt(0, 1.2, 0); cam.updateProjectionMatrix();
+    };
+    rs();
+    if ('ResizeObserver' in window) new ResizeObserver(rs).observe(host); else addEventListener('resize', rs);
+  }
+})();

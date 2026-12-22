@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ЭРМ врача — Константин</title>
+  <meta name="description" content="Концепт: электронное рабочее место врача-терапевта на приёме — протокол, медкарта и назначения на одном экране. Кликабельный прототип и персона.">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0D0D" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      if (l) d.setAttribute('lang', l);
+      d.classList.remove('no-js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top" class="page-case" data-base="../" data-title-key="erm.title">
+
+<!-- Graffiti background (scrolls with the page) -->
+<div class="graffiti-clip" aria-hidden="true"><div class="graffiti"></div></div>
+
+<!-- ============ Top bar: track card + controls ============ -->
+<div class="topbar">
+  <a class="back-link" href="../#cases-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="case.back">Все кейсы</span></a>
+  <a class="track-card" id="track-card" href="#" target="_blank" rel="noopener">
+    <span class="track-bg" id="track-bg" aria-hidden="true"></span>
+    <img class="track-cover" id="track-cover" src="" width="48" height="48" alt="">
+    <span class="track-text">
+      <span class="track-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="nowPlaying">Сейчас в плейлисте</span></span>
+      <span class="track-title" id="track-title"></span>
+      <span class="track-artist" id="track-artist"></span>
+    </span>
+    <svg class="track-spotify" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.82 15.14a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.84-9.21-1.01a.66.66 0 0 1-.29-1.28c4-.91 7.43-.52 10.18 1.17.31.19.41.59.22.9zm1.29-2.86a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.59 11.78 1.39.39.24.51.74.27 1.13zm.11-2.98C14.84 8.8 9.27 8.62 6.05 9.6a.98.98 0 1 1-.57-1.88c3.7-1.12 9.84-.9 13.72 1.4a.98.98 0 0 1-1 1.68z"/></svg>
+  </a>
+  <div class="controls">
+    <div class="seg t" role="group" aria-label="Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="seg t" role="group" aria-label="Тема" data-i18n-aria="themeLabel">
+      <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Светлая" data-i18n-aria="light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Тёмная" data-i18n-aria="dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap case-page">
+
+  <header class="cp-head" data-reveal>
+    <div class="cp-company"><span class="logo">+</span><span><b data-i18n="concepts">Концепты</b><span class="sub" data-i18n="erm.company">Медицинская система с нуля</span></span></div>
+    <h1 class="cp-title display" data-i18n="erm.title">Электронное рабочее место врача</h1>
+    <p class="cp-hook" data-i18n="erm.hook"></p>
+    <dl class="cp-facts">
+      <div><dt data-i18n="f.role">Роль</dt><dd>Product Designer</dd></div>
+      <div><dt data-i18n="f.platform">Платформа</dt><dd data-i18n="erm.tags">HealthTech · B2B · Web</dd></div>
+      <div><dt data-i18n="f.status">Статус</dt><dd><span class="status" data-i18n="erm.status">Handoff to dev</span></dd></div>
+    </dl>
+  </header>
+
+  <section class="cp-body" aria-label="Кейс" data-i18n-aria="case.aria">
+    <div class="cp-media cp-media--wide cover stage stage--web stage--crm stage--erm" data-reveal>
+      <div class="erm-vp" id="erm-vp">
+        <span class="proto-tip" data-i18n="clickMe" aria-hidden="true">Покликай меня</span>
+        <button type="button" class="zoom-btn erm-full-btn" aria-label="Открыть на весь экран" data-i18n-aria="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <div class="erm" id="erm" tabindex="-1">
+          <!-- top bar -->
+          <header class="e-top">
+            <span class="e-logo"><i></i>Logo</span>
+            <button type="button" class="e-link" data-act="schedule">← К расписанию</button>
+            <span class="e-doc"><img src="../assets/erm/doctor.webp" width="38" height="38" alt=""><span><b>Иванов И.И</b><small>Врач</small></span></span>
+          </header>
+          <div class="e-main">
+            <!-- left: patient -->
+            <aside class="e-left">
+              <span class="e-id">№1097865423</span>
+              <div class="e-pat"><img src="../assets/erm/patient.webp" width="44" height="44" alt=""><b>Арсеньев Леонид Анатольевич</b></div>
+              <p class="e-meta">Пол: Мужской&nbsp;&nbsp; Год рождения: 12.12.1991</p>
+              <p class="e-lbl e-lbl--al"><i>!</i>Аллергия:</p>
+              <p class="e-val">Пенициллин</p>
+              <p class="e-lbl">Хронические заболевания:</p>
+              <p class="e-val">Артериальная гипертензия</p>
+              <p class="e-lbl">Разделы протокола <span class="e-cnt" data-role="cnt">3 из 7 заполнено</span></p>
+              <nav class="e-nav" data-role="nav">
+                <button type="button" data-sec="complaints">Жалобы</button>
+                <button type="button" data-sec="history">Анамнез заболевания</button>
+                <button type="button" data-sec="life">Анамнез жизни</button>
+                <button type="button" data-sec="exam">Осмотр</button>
+                <button type="button" data-sec="diag">Диагноз МКБ-10</button>
+                <button type="button" data-sec="rx">Назначения</button>
+                <button type="button" data-sec="rec">Рекомендации</button>
+              </nav>
+            </aside>
+            <!-- center: protocol -->
+            <div class="e-center" data-role="center">
+              <div class="e-head">
+                <span class="e-chip e-chip--cur"><i></i>Текущий приём</span><span class="e-chip e-chip--blue">Первичный</span>
+                <span class="e-auto">Автосохранение <b data-role="auto">16:22:04</b>&nbsp;&nbsp; Форма протокола <b>№ 025/у</b></span>
+              </div>
+              <h3 class="e-h1">Протокол первичного приёма врача-терапевта <span class="e-chip e-chip--draft" data-role="draft">Черновик</span></h3>
+              <p class="e-meta">Дата и время <b>23.01.2026 (16:15-16:45)</b>&nbsp;&nbsp;&nbsp; Специальность <b>Терапия амбулаторная</b></p>
+              <div class="e-alert e-alert--info"><i>i</i><span><b>Повод для обращения</b>Головная боль, повышенное АД, выраженная слабость</span></div>
+              <div class="e-alert e-alert--red" data-role="al"><i>!</i><span><b>Аллергия</b>У пациента аллергия на пенициллин</span><button type="button" class="e-x" data-act="al-close" aria-label="Скрыть">×</button></div>
+
+              <section class="e-card" data-sec="complaints">
+                <h4>Жалобы <span class="e-st"></span></h4>
+                <textarea rows="3">Жалобы на головную боль давящего характера в затылочной области, выраженную общую слабость, периодический шум в ушах. Симптомы усилились за последние 2 дня после повышенной физической и эмоциональной нагрузки на работе.</textarea>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+              <section class="e-card" data-sec="history">
+                <h4>Анамнез заболевания <span class="e-st"></span></h4>
+                <textarea rows="3">Считает себя больным около 2 лет, когда впервые отмечено повышение АД до 140/90 мм рт. ст. Регулярную антигипертензивную терапию не получал, гипотензивные препараты принимал эпизодически. Настоящее ухудшение состояния с 21.01.2026 г.</textarea>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+              <section class="e-card" data-sec="life">
+                <h4>Анамнез жизни <span class="e-st"></span></h4>
+                <textarea rows="3">Туберкулез, гепатиты, ВИЧ, вензаболевания отрицает. Операции: Аппендэктомия (2012г). Наследственность: у матери гипертоническая болезнь. Аллергологический анамнез: АЛЛЕРГИЯ НА ПЕНИЦИЛЛИН (крапивница, отек Квинке в 2018г).</textarea>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+              <section class="e-card" data-sec="exam">
+                <h4>Объективный осмотр <span class="e-st"></span></h4>
+                <div class="e-vit">
+                  <label class="e-v" data-role="ad"><small>АД (сист / диаст)</small><span><input inputmode="numeric" maxlength="3" value="150" data-role="sys"> / <input inputmode="numeric" maxlength="3" value="90" data-role="dia"> <em>мм. рт. ст</em></span><i class="e-up">↑</i></label>
+                  <label class="e-v"><small>Пульс / ЧСС</small><span><input inputmode="numeric" maxlength="3" value="78"> <em>уд/мин</em></span></label>
+                  <label class="e-v"><small>Температура</small><span><input inputmode="decimal" maxlength="4" value="36.6"> <em>°C</em></span></label>
+                  <label class="e-v"><small>ЧДД</small><span><input inputmode="numeric" maxlength="2" value="16"> <em>в мин</em></span></label>
+                </div>
+                <textarea rows="3" data-role="exam-t">Общее состояние удовлетворительное. Сознание ясное. Кожные покровы и видимые слизистые обычной окраски, чистые. Дыхание везикулярное, хрипов нет. Тоны сердца ритмичные, приглушены, акцент II тона на аорте. Живот мягкий, безболезненный. Отеков нет.</textarea>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+              <section class="e-card" data-sec="diag">
+                <h4>Диагноз <span class="e-st"></span></h4>
+                <div class="e-dx">
+                  <input readonly placeholder="Диагноз" data-role="dx">
+                  <button type="button" class="e-btn e-btn--ol" data-act="mkb">⌕ МКБ-10</button>
+                  <ul class="e-menu" data-role="mkb" hidden>
+                    <li><button type="button" data-code="I10">I10 — Эссенциальная (первичная) гипертензия</button></li>
+                    <li><button type="button" data-code="I11.9">I11.9 — Гипертензивная болезнь сердца без СН</button></li>
+                    <li><button type="button" data-code="G44.2">G44.2 — Головная боль напряжённого типа</button></li>
+                    <li><button type="button" data-code="R51">R51 — Головная боль</button></li>
+                  </ul>
+                </div>
+                <small class="e-sm">Характер заболевания</small>
+                <div class="e-radios">
+                  <label><input type="radio" name="erm-kind" checked> Острое</label>
+                  <label><input type="radio" name="erm-kind"> Хроническое (впервые)</label>
+                  <label><input type="radio" name="erm-kind"> Хроническое (ранее известное)</label>
+                </div>
+                <textarea rows="2">Гипертоническая болезнь I стадии, 2 степени, риск 2 (умеренный).</textarea>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+              <section class="e-card" data-sec="rx">
+                <h4>Назначения и медицинские услуги <span class="e-st"></span>
+                  <span class="e-add"><button type="button" class="e-btn e-btn--ol" data-act="rx-add">+ Добавить назначение</button>
+                    <ul class="e-menu e-menu--r" data-role="rxm" hidden>
+                      <li><button type="button" data-rx="amlo">Амлодипин 5 мг</button></li>
+                      <li><button type="button" data-rx="amox">Амоксициллин 500 мг</button></li>
+                      <li><button type="button" data-rx="inda">Индапамид 2,5 мг</button></li>
+                      <li><button type="button" data-rx="ecg">ЭКГ в 12 отведениях</button></li>
+                    </ul></span>
+                </h4>
+                <table class="e-tbl"><thead><tr><th>Наименование / Назначение</th><th>Схема приема / Форма</th><th>Длительность</th><th></th></tr></thead><tbody data-role="rx"></tbody></table>
+                <div class="e-safe" data-role="safe"></div>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+              <section class="e-card" data-sec="rec">
+                <h4>Рекомендации и режим <span class="e-st"></span></h4>
+                <textarea rows="3" placeholder="Введите рекомендации" data-role="rec-t"></textarea>
+                <button type="button" class="e-fill" data-act="fill"></button>
+              </section>
+            </div>
+            <!-- right: medcard / tests / templates -->
+            <aside class="e-right">
+              <div class="e-tabs" role="tablist"><button type="button" class="is-on" data-tab="card">Медкарта</button><button type="button" data-tab="labs">Анализы</button><button type="button" data-tab="tpl">Шаблоны</button></div>
+              <div class="e-pane is-on" data-pane="card">
+                <p class="e-lbl">Ранее в клинике:</p>
+                <button type="button" class="e-rec"><span class="e-rec-h">14.11.2025 • Первичный <i>Терапевт</i></span><b>Жалобы на быструю утомляемость</b><span>АД 140/85 мм рт.ст. Рекомендован контроль давления, сдача липидного профиля.</span><span class="e-more">ОАК в норме, ХС 6,2 ммоль/л. Повторный визит через 2 мес. — не явился.</span></button>
+                <button type="button" class="e-rec"><span class="e-rec-h">05.06.2025 • Консультация <i>Невролог</i></span><b>Дорсопатия поясничного отдела</b><span>Назначен курс НПВС короткий, физиотерапия. Состояние улучшилось.</span><span class="e-more">Мелоксикам 7,5 мг 5 дней. МРТ не потребовалось.</span></button>
+                <button type="button" class="e-rec e-rec--red"><span class="e-rec-h">12.09.2018 • Стационар <i>Аллерголог</i></span><b>Острая крапивница</b><span>Реакция на введение В/М Амоксициллина. Зафиксирована гиперчувствительность к Пенициллинам.</span><span class="e-more">Отёк Квинке купирован. Пенициллины противопоказаны пожизненно.</span></button>
+              </div>
+              <div class="e-pane" data-pane="labs">
+                <p class="e-lbl">Динамика АД</p>
+                <div class="e-spark"><svg viewBox="0 0 240 70" aria-hidden="true"><polyline points="10,40 90,30 170,22 230,16" fill="none" stroke="#E07A1F" stroke-width="2.5"/><polyline points="10,58 90,52 170,48 230,46" fill="none" stroke="#2A4BD7" stroke-width="2.5"/><g fill="#fff" stroke-width="2"><circle cx="10" cy="40" r="3.5" stroke="#E07A1F"/><circle cx="90" cy="30" r="3.5" stroke="#E07A1F"/><circle cx="170" cy="22" r="3.5" stroke="#E07A1F"/><circle cx="230" cy="16" r="3.5" stroke="#E07A1F"/></g></svg><div class="e-spark-x"><span>2024</span><span>06.25</span><span>11.25</span><span data-role="sparknow">сейчас</span></div></div>
+                <p class="e-lbl">Последние анализы</p>
+                <ul class="e-labs">
+                  <li><span>Холестерин общий</span><b class="hi">6,2 ↑</b><small>14.11.2025</small></li>
+                  <li><span>Глюкоза</span><b>5,1</b><small>14.11.2025</small></li>
+                  <li><span>Креатинин</span><b>88</b><small>14.11.2025</small></li>
+                  <li><span>Гемоглобин</span><b>148</b><small>14.11.2025</small></li>
+                </ul>
+              </div>
+              <div class="e-pane" data-pane="tpl">
+                <p class="e-lbl">Готовые шаблоны</p>
+                <div class="e-tpl"><b>АГ: Стандартный осмотр</b><span>Заполнить жалобы, статус и рекомендации для гипертонической болезни</span><button type="button" class="e-btn e-btn--ol" data-tpl="ag">Применить</button></div>
+                <div class="e-tpl"><b>Норма терапевтическая</b><span>Нормальные показатели дыхательной и сердечно-сосудистой системы</span><button type="button" class="e-btn e-btn--ol" data-tpl="norm">Применить</button></div>
+                <div class="e-tpl"><b>Диета Стол №10 (Гипертония)</b><span>Вставить текст рекомендаций по бессолевой диете</span><button type="button" class="e-btn e-btn--ol" data-tpl="diet">Применить</button></div>
+              </div>
+            </aside>
+          </div>
+          <!-- footer -->
+          <footer class="e-foot">
+            <span class="e-saved" data-role="saved">Черновик сохранен (16:22)</span>
+            <span class="e-keys">Горячие клавиши: Сохранить <kbd>Ctrl+S</kbd> / Подписать <kbd>Ctrl+Enter</kbd></span>
+            <button type="button" class="e-txt e-txt--red" data-act="reset">↺ Сбросить</button>
+            <button type="button" class="e-txt" data-act="print">⎙ Печать</button>
+            <button type="button" class="e-btn e-btn--ol" data-act="draft">Сохранить черновик</button>
+            <button type="button" class="e-btn e-btn--pri" data-act="sign">🔑 Сохранить и подписать ЭП</button>
+          </footer>
+
+          <!-- schedule screen -->
+          <section class="e-sched" data-role="sched" hidden>
+            <header class="e-top"><span class="e-logo"><i></i>Logo</span><b class="e-sched-t">Расписание · 23.01.2026</b><span class="e-doc"><img src="../assets/erm/doctor.webp" width="38" height="38" alt=""><span><b>Иванов И.И</b><small>Врач</small></span></span></header>
+            <ul class="e-slots">
+              <li class="is-done"><time>15:15</time><b>Морозова А.П.</b><span>Повторный</span><em>Принят ✓</em></li>
+              <li class="is-done"><time>15:45</time><b>Кузнецов Д.В.</b><span>Повторный</span><em>Принят ✓</em></li>
+              <li class="is-cur" data-role="slot"><time>16:15</time><b>Арсеньев Л.А.</b><span>Первичный · АГ, аллергия на пенициллин</span><button type="button" class="e-btn e-btn--pri" data-act="open">Открыть приём</button></li>
+              <li><time>16:45</time><b>Соколова Е.И.</b><span>Первичный</span><em>Ожидает</em></li>
+              <li><time>17:05</time><b>Павлов Н.С.</b><span>Повторный</span><em>Ожидает</em></li>
+            </ul>
+          </section>
+
+          <!-- modal -->
+          <div class="e-ov" data-role="ov" hidden><div class="e-modal" role="dialog" aria-modal="true"><button type="button" class="e-x" data-act="m-close" aria-label="Закрыть">×</button><b class="e-m-t" data-role="mt"></b><p data-role="mp"></p><div class="e-m-a" data-role="ma"></div></div></div>
+          <div class="e-toast" data-role="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cp-text">
+      <section class="cp-sec"><h2 data-i18n="h.problem">Проблемы до внедрения</h2><ul data-i18n-list="erm.p"></ul></section>
+      <section class="cp-sec"><h2 data-i18n="h.research">Исследование и анализ</h2><ul data-i18n-list="erm.a"></ul></section>
+      <section class="cp-sec"><h2 data-i18n="h.solution">Решение</h2><ul data-i18n-list="erm.s"></ul></section>
+      <section class="cp-sec cp-sec--res"><h2 data-i18n="h.possible">Возможный результат</h2><ul data-i18n-list="erm.r"></ul></section>
+    </div>
+  </section>
+
+  <!-- ============ Persona: RPG character sheet + 3D doctor ============ -->
+  <section class="persona" id="persona" aria-labelledby="persona-title" data-reveal>
+    <h2 class="section-title display" id="persona-title" data-i18n="erm.personaTitle">Персона</h2>
+    <div class="ps">
+      <div class="ps-stage">
+        <div class="ps-3d" id="ps-3d" role="img" aria-label="3D-модель врача — можно покрутить" data-i18n-aria="erm.p3d"></div>
+        <span class="ps-lvl"><small>LVL</small><b>12</b></span>
+        <span class="ps-drag" data-i18n="erm.drag">⟲ Покрути меня</span>
+        <div class="ps-say" data-role="say"></div>
+      </div>
+      <div class="ps-sheet">
+        <div class="ps-name">
+          <b data-i18n="erm.pName">Др. Иванов И.И.</b>
+          <span data-i18n="erm.pClass">Класс: врач-терапевт участковый · амбулаторное отделение</span>
+        </div>
+        <div class="ps-stats">
+          <div><b>38</b><span data-i18n="erm.sAge">лет</span></div>
+          <div><b>12</b><span data-i18n="erm.sExp">лет в медицине</span></div>
+          <div><b>18–22</b><span data-i18n="erm.sPat">пациента в день</span></div>
+          <div><b>15–20</b><span data-i18n="erm.sMin">минут на приём</span></div>
+        </div>
+        <div class="ps-bars">
+          <div class="ps-bar" style="--v:68%"><span data-i18n="erm.b1">Цифровая грамотность</span><i></i><em data-i18n="erm.b1v">уверенный</em></div>
+          <div class="ps-bar ps-bar--red" style="--v:18%"><span data-i18n="erm.b2">Терпимость к перегруженному UI</span><i></i><em data-i18n="erm.b2v">почти ноль</em></div>
+          <div class="ps-bar ps-bar--warn" style="--v:30%"><span data-i18n="erm.b3">Время на ввод в МИС</span><i></i><em data-i18n="erm.b3v">≤ 3–5 мин</em></div>
+        </div>
+        <div class="ps-block">
+          <h3 data-i18n="erm.inv">Инвентарь</h3>
+          <div class="ps-inv">
+            <span><i>🖥</i><b data-i18n="erm.i1">Монитор 22″</b><small>1440 × 900</small></span>
+            <span><i>⌨️</i><b data-i18n="erm.i2">Клавиатура</b><small data-i18n="erm.i2s">и мышь</small></span>
+            <span><i>🔑</i><b data-i18n="erm.i3">Токен ЭЦП</b><small data-i18n="erm.i3s">для подписи</small></span>
+            <span><i>🩺</i><b data-i18n="erm.i4">Тонометр</b><small data-i18n="erm.i4s">осмотр на приёме</small></span>
+          </div>
+        </div>
+        <div class="ps-block">
+          <h3><span data-i18n="erm.quests">Квесты приёма</span> <span class="ps-xp" data-role="xp">0 / 100 XP</span></h3>
+          <ul class="ps-quests" data-i18n-list="erm.q"></ul>
+        </div>
+        <div class="ps-block ps-duo">
+          <div><h3 class="ps-h--bad" data-i18n="erm.debuffs">Дебаффы · боли</h3><div class="ps-chips" data-role="debuffs"></div></div>
+          <div><h3 class="ps-h--good" data-i18n="erm.buffs">Баффы · что помогает</h3><div class="ps-chips" data-role="buffs"></div></div>
+        </div>
+        <p class="ps-tipline" data-role="tip"></p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="cp-next" aria-label="Другие кейсы" data-i18n-aria="case.more">
+    <a href="../pfm/" class="cp-next-link"><span class="sub" data-i18n="case.nextLabel">Следующий кейс</span><span class="cp-next-title"><span data-i18n="c1.title">Кабинет партнёра финансового менеджера</span> <span class="arrow" aria-hidden="true">→</span></span></a>
+  </nav>
+
+  <footer class="connect" id="connect">
+    <h2 class="section-title display" data-reveal data-i18n="connect">Газ знакомиться</h2>
+    <nav class="dock t" id="footer-dock" data-reveal style="--i:1" aria-label="Контакты" data-i18n-aria="contactsAria">
+      <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" aria-label="CV">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
+        <span>CV</span>
+      </a>
+      <a class="dock-btn" data-link="telegram" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+        <span>Telegram</span>
+      </a>
+    </nav>
+    <p class="foot">© <span id="year">2026</span> <span data-i18n="name">Константин</span></p>
+  </footer>
+</main>
+
+<!-- ============ Floating CTA (appears once the intro buttons scroll away) ============ -->
+<nav class="float-cta" id="float-cta" aria-label="Быстрые контакты" data-i18n-aria="quickAria" aria-hidden="true">
+  <a class="dock-btn" data-link="telegram" href="#" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
+    <span data-i18n="contact">Связаться</span>
+  </a>
+  <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
+    <span>CV</span>
+  </a>
+</nav>
+
+<button type="button" class="to-top" id="to-top" aria-label="Наверх" data-i18n-aria="toTop" tabindex="-1" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============ Figma-style multiplayer cursor (desktop only) ============ -->
+<div class="fcursor" id="fcursor" aria-hidden="true">
+  <svg class="fcursor-arrow" viewBox="0 0 20 22" width="20" height="22"><path d="M2 1.5l15.5 9-7 1.6-3.6 6.6z" fill="#C6FF00" stroke="#0D0D0D" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <span class="fcursor-label" id="fcursor-label">Вы</span>
+</div>
+
+<!-- ============ Lightbox ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр" hidden>
+  <div class="lb-stage" id="lb-stage"></div>
+  <button type="button" class="lb-btn lb-close" aria-label="Закрыть" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Назад" data-i18n-aria="prev" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="lb-btn lb-next" aria-label="Вперёд" data-i18n-aria="next" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="lb-count" id="lb-count" hidden></span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>
