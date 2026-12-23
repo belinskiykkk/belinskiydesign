@@ -288,7 +288,7 @@ const I18N = {
       'Дополнял и документировал библиотеку компонентов.'
     ],
 
-    connect: 'Давай знакомиться'
+    connect: 'Газ знакомиться'
   },
 
   en: {
@@ -556,7 +556,7 @@ const I18N = {
       'Extended and documented the component library.'
     ],
 
-    connect: 'Let’s get acquainted'
+    connect: 'Hit the gas — let’s connect'
   }
 };
 
@@ -851,7 +851,7 @@ document.querySelectorAll('.stage--phones').forEach(stage => {
     return (dark && btn.dataset.zoomDark) || btn.dataset.zoomLight;
   };
   function restore() {
-    if (moved) { moved.el.style.zoom = ''; moved.ph.replaceWith(moved.el); moved = null; }
+    if (moved) { moved.ph.replaceWith(moved.el); moved = null; }
   }
   function render() {
     restore();
@@ -864,15 +864,9 @@ document.querySelectorAll('.stage--phones').forEach(stage => {
       stageEl.appendChild(ifr);
     } else if (btn.dataset.zoomMove) {
       const el = btn.closest(btn.dataset.zoomMove) || btn.closest('.cover, .case').querySelector(btn.dataset.zoomMove);
-      const h0 = el.offsetHeight, w0 = el.offsetWidth;
-      const ph = document.createElement('div'); ph.style.height = h0 + 'px'; ph.className = 'lb-placeholder';
-      if (btn.hasAttribute('data-zoom-fit')) { ph.style.width = w0 + 'px'; ph.style.flex = 'none'; }
+      const ph = document.createElement('div'); ph.style.height = el.offsetHeight + 'px'; ph.className = 'lb-placeholder';
       el.replaceWith(ph); moved = { el, ph };
       stageEl.appendChild(el);
-      if (btn.hasAttribute('data-zoom-fit')) {
-        const z = Math.min(2.2, (innerHeight - 110) / h0, innerWidth * .92 / w0);
-        el.style.zoom = String(Math.max(1, Math.round(z * 100) / 100));
-      }
     } else {
       const img = new Image();
       img.src = srcFor(btn); img.alt = btn.closest('.cover, .ph')?.querySelector('img')?.alt || '';
