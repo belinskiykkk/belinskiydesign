@@ -2001,7 +2001,7 @@ applyLang(lang);
     let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
     const fallback = () => { host.innerHTML = '<div class="ps-fallback" aria-hidden="true">🧑‍⚕️</div>'; };
     if (!ok) return fallback();
-    Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'), import((document.body.dataset.base || '') + 'assets/erm/doctor.js')]).then(([THREE, D]) => build(THREE, D)).catch(fallback);
+    Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'), import((document.body.dataset.base || '') + 'belinskiydesign/assets/erm/doctor.js')]).then(([THREE, D]) => build(THREE, D)).catch(fallback);
   }
 
   function build(THREE, D) {
