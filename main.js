@@ -714,6 +714,19 @@ document.querySelectorAll('.proto-tip').forEach(tip => {
 })();
 
 /* ---------- Figma prototype: live embed on desktop, tap-to-open on touch devices ---------- */
+document.querySelectorAll('.proto-view--web').forEach(function (view) {
+  const fit = () => view.style.setProperty('--k', String(view.clientWidth / 1920));
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(view); else addEventListener('resize', fit);
+  // nudge a repaint once Figma is ready, otherwise the scaled frame can stay blank until the next layout
+  new MutationObserver(() => {
+    if (!view.classList.contains('is-ready')) return;
+    [800, 2500, 6000].forEach(ms => setTimeout(nudge, ms));
+  }).observe(view, { attributes: true, attributeFilter: ['class'] });
+  function nudge() { view.style.setProperty('--k', String(view.clientWidth / 1920 * 1.01)); setTimeout(fit, 80); }
+  view.addEventListener('pointerenter', nudge);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) setTimeout(nudge, 400); }, { threshold: 0.4 }).observe(view);
+});
 document.querySelectorAll('.proto-view').forEach(function (view) {
   const frame = view.querySelector('iframe');
   const isTouch = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -858,7 +871,7 @@ document.querySelectorAll('.stage--phones').forEach(stage => {
     stageEl.replaceChildren();
     const btn = group[idx];
     if (btn.hasAttribute('data-zoom-proto')) {
-      const f = (btn.closest('.case') || document).querySelector('.proto-crop iframe');
+      const f = (btn.closest('.case') || document).querySelector('.proto-view iframe');
       const ifr = document.createElement('iframe');
       ifr.src = f.dataset.src; ifr.title = f.title; ifr.allowFullscreen = true;
       stageEl.appendChild(ifr);
@@ -879,6 +892,9 @@ document.querySelectorAll('.stage--phones').forEach(stage => {
     if (multi) count.textContent = (idx + 1) + ' / ' + group.length;
   }
   function open(btn) {
+    if (btn.hasAttribute('data-zoom-proto') && btn.closest('.crm-proto')) {   // desktop CRM prototype: full screen in Figma
+      const a = btn.closest('.crm-proto').querySelector('.proto-open'); if (a) window.open(a.href, '_blank', 'noopener'); return;
+    }
     if (btn.hasAttribute('data-zoom-proto') && isTouch) {
       const a = (btn.closest('.case') || document).querySelector('.proto-open'); if (a) window.open(a.href, '_blank', 'noopener'); return;
     }

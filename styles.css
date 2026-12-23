@@ -1912,6 +1912,16 @@ body { position: relative; }
 .crm-done.show span { transform: none; }
 .crm-done b { font-size: 15px; }
 .crm-screen > .zoom-btn { z-index: 4; }
+/* CRM: Figma prototype, 1920×1080 frames shown 16:9 */
+.crm-proto { aspect-ratio: 16 / 9; overflow: visible; background: #F4F5F7; }
+.crm-proto > .proto-view--web { position: absolute; inset: 0; height: auto; border-radius: 12px; overflow: hidden; background: #F4F5F7; }
+/* The embed is a fixed 2400×1500 window: Figma draws the 1920×1080 frame at 100% in its centre,
+   then the whole window is scaled to the box (--k = box width / 1920) and shifted so the frame fills it */
+.proto-view--web iframe { position: absolute; left: 0; top: 0; width: 2400px; height: 1500px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .3)) translate(-240px, -210px); transition: opacity 400ms var(--ease); }
+.proto-view--web:not(.is-ready) iframe { opacity: 0; }
+.is-touch .proto-view--web iframe { display: none; }
+.crm-proto > .proto-tip { z-index: 5; }
+@media (hover: hover) and (pointer: fine) { .crm-proto:hover > .proto-tip { opacity: 1; transform: translate3d(-100%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .crm-step { transition: none; } .crm-hs { animation: none; } }
 .lead { text-wrap: pretty; }
 .lead .nw { white-space: nowrap; }
