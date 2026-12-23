@@ -21,8 +21,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../assets/mx/mx.css">
-  <link rel="stylesheet" href="../assets/pfm/proto.css">
 </head>
 <body id="top" class="page-case" data-base="../" data-title-key="c1.title">
 
@@ -73,7 +71,7 @@
 
   <section class="cp-body" aria-label="Кейс" data-i18n-aria="case.aria">
     <div class="cp-media cover stage" data-reveal>
-          <button type="button" class="zoom-btn" aria-label="Открыть на весь экран" data-i18n-aria="zoom" data-zoom-move=".iphone" data-zoom-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+          <button type="button" class="zoom-btn" aria-label="Открыть на весь экран" data-i18n-aria="zoom" data-zoom-proto><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           <div class="iphone iphone--case">
             <span class="proto-tip" data-i18n="clickMe" aria-hidden="true">Покликай меня</span>
             <div class="iphone-screen">
@@ -86,7 +84,20 @@
                   <svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4z" fill="currentColor" opacity=".45"/></svg>
                 </span>
               </div>
-              <div class="mx-view" data-mx="pfm"></div>
+              <div class="proto-view">
+                <div class="proto-crop">
+                  <iframe data-src="https://embed.figma.com/proto/VBgi2nus4vzi6yKOeOrOfk/%D0%A4%D0%BE%D0%BB%D0%B8%D0%BE-%D1%81%D0%BE%D0%B1%D0%B5%D1%81?page-id=83%3A5445&amp;node-id=1374-75168&amp;starting-point-node-id=1374%3A75168&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share" title="Интерактивный прототип: биржа монет в кабинете партнёра финансового менеджера" data-i18n-title="c1.protoTitle" allowfullscreen></iframe>
+                </div>
+                <div class="proto-loader" role="status">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span data-i18n="protoLoading">Загружаю прототип…</span>
+                </div>
+                <a class="proto-open" href="https://www.figma.com/proto/VBgi2nus4vzi6yKOeOrOfk/%D0%A4%D0%BE%D0%BB%D0%B8%D0%BE-%D1%81%D0%BE%D0%B1%D0%B5%D1%81?page-id=83%3A5445&amp;node-id=1374-75168&amp;starting-point-node-id=1374%3A75168&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">
+                  <span class="proto-open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                  <span class="proto-open-title" data-i18n="protoOpen">Открыть прототип</span>
+                  <span class="proto-open-sub" data-i18n="protoOpenSub">Кликабельный, откроется в Figma</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -152,7 +163,5 @@
 </div>
 
 <script src="../main.js"></script>
-<script src="../assets/mx/mx.js"></script>
-<script src="../assets/pfm/proto.js"></script>
 </body>
 </html>
