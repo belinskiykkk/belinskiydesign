@@ -1,0 +1,5 @@
+.vercel
+.DS_Store
+# unused images, not deployed
+assets/portrait.png
+assets/case-ama.png
