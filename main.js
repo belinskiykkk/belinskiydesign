@@ -288,7 +288,7 @@ const I18N = {
       'Дополнял и документировал библиотеку компонентов.'
     ],
 
-    connect: 'Газ знакомиться'
+    connect: 'Давай знакомиться'
   },
 
   en: {
@@ -556,7 +556,7 @@ const I18N = {
       'Extended and documented the component library.'
     ],
 
-    connect: 'Hit the gas — let’s connect'
+    connect: 'Let’s get acquainted'
   }
 };
 
