@@ -72,19 +72,21 @@
 
   <section class="cp-body" aria-label="Кейс" data-i18n-aria="case.aria">
     <div class="cp-media cp-media--wide cover stage stage--web stage--crm" data-reveal>
-      <div class="crm-flow">
-        <div class="crm-tabs" role="tablist" aria-label="Шаги переноса">
-          <button type="button" role="tab" aria-selected="true" data-step-tab="1"><i>1</i><span data-i18n="crm.step1">Выбор кейсов</span></button>
-          <button type="button" role="tab" aria-selected="false" data-step-tab="2"><i>2</i><span data-i18n="crm.step2">Куда перенести</span></button>
-          <button type="button" role="tab" aria-selected="false" data-step-tab="3"><i>3</i><span data-i18n="crm.step3">Подтверждение</span></button>
+      <div class="crm-screen crm-proto">
+        <span class="proto-tip" data-i18n="clickMe" aria-hidden="true">Покликай меня</span>
+        <div class="proto-view proto-view--web">
+          <iframe data-src="https://embed.figma.com/proto/VBgi2nus4vzi6yKOeOrOfk/%D0%A4%D0%BE%D0%BB%D0%B8%D0%BE-%D1%81%D0%BE%D0%B1%D0%B5%D1%81?page-id=1625%3A54742&amp;node-id=1836-231595&amp;starting-point-node-id=1836%3A231595&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share" title="Интерактивный прототип CRM" allowfullscreen></iframe>
+          <div class="proto-loader" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-i18n="protoLoading">Загружаю прототип…</span>
+          </div>
+          <a class="proto-open" href="https://www.figma.com/proto/VBgi2nus4vzi6yKOeOrOfk/%D0%A4%D0%BE%D0%BB%D0%B8%D0%BE-%D1%81%D0%BE%D0%B1%D0%B5%D1%81?page-id=1625%3A54742&amp;node-id=1836-231595&amp;starting-point-node-id=1836%3A231595&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">
+            <span class="proto-open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="proto-open-title" data-i18n="protoOpen">Открыть прототип</span>
+            <span class="proto-open-sub" data-i18n="protoOpenSub">Кликабельный, откроется в Figma</span>
+          </a>
         </div>
-        <div class="crm-screen">
-          <div class="crm-step is-on" data-step="1"><img src="../assets/crm/transfer-1.webp" width="1440" height="810" alt="Шаг 1: выбор кейсов для переноса" data-i18n-alt="crm.alt1"><button type="button" class="crm-hs" data-to="2" aria-label="Далее" style="left:67.7%;top:88.3%;width:5.6%;height:5.2%"></button></div>
-          <div class="crm-step" data-step="2"><img src="../assets/crm/transfer-2.webp" width="1440" height="810" alt="Шаг 2: выбор клиента и программы" data-i18n-alt="crm.alt2" loading="lazy"><button type="button" class="crm-hs" data-to="1" aria-label="Назад" style="left:62.0%;top:88.3%;width:5.6%;height:5.2%"></button><button type="button" class="crm-hs" data-to="3" aria-label="Далее" style="left:67.8%;top:88.3%;width:5.6%;height:5.2%"></button></div>
-          <div class="crm-step" data-step="3"><img src="../assets/crm/transfer-3.webp" width="1440" height="810" alt="Шаг 3: подтверждение переноса" data-i18n-alt="crm.alt3" loading="lazy"><button type="button" class="crm-hs" data-to="2" aria-label="Назад" style="left:60.2%;top:88.3%;width:5.6%;height:5.2%"></button><button type="button" class="crm-hs" data-finish aria-label="Перенести" style="left:66.0%;top:88.3%;width:7.5%;height:5.2%"></button></div>
-          <div class="crm-done" role="status"><span>✓</span><b data-i18n="crm.done">Кейсы перенесены</b></div>
-          <button type="button" class="zoom-btn" aria-label="Открыть на весь экран" data-i18n-aria="zoom" data-zoom-src="../assets/crm/transfer-1.webp" data-zoom-group="crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-        </div>
+        <button type="button" class="zoom-btn" aria-label="Открыть на весь экран" data-i18n-aria="zoom" data-zoom-proto><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
       </div>
     </div>
     <div class="cp-text">
@@ -99,7 +101,7 @@
   </nav>
 
   <footer class="connect" id="connect">
-    <h2 class="section-title display" data-reveal data-i18n="connect">Газ знакомиться</h2>
+    <h2 class="section-title display" data-reveal data-i18n="connect">Давай знакомиться</h2>
     <nav class="dock t" id="footer-dock" data-reveal style="--i:1" aria-label="Контакты" data-i18n-aria="contactsAria">
       <a class="dock-btn" data-link="cv" href="#" target="_blank" rel="noopener" aria-label="CV">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 7V3.5L19.5 9H14zM8 13h8v1.6H8zm0 3.4h8V18H8z"/></svg>
