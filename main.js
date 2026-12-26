@@ -36,11 +36,17 @@ const I18N = {
     'ds.docAlt': 'Описание компонента Checkbox: название, назначение, визуальная структура, варианты использования',
     'c6.tags': 'B2B · B2C · Mobile + Web',
     'c6.title': 'Дизайн-система',
-    'c6.hook': 'Единая библиотека компонентов, UX-паттерны и гайдлайны для mobile и web — со светлой и тёмной темой. Компоненты можно потрогать: переключайте вкладки и тему.',
+    'c6.hook': 'Единая библиотека компонентов, UX-паттерны и гайдлайны для mobile и web — со светлой и тёмной темой.',
     'c6.p': [
       'Отсутствие полноценной дизайн-системы приводило к критическим различиям в продуктах, что негативно сказывалось на восприятии продуктов пользователями и масштабировании продуктов.',
       'Команда тратила огромное количество ресурсов на отрисовку и вёрстку повторяющихся элементов с нуля.',
-      'Сложный онбординг из-за отсутствия единого источника правды: новым сотрудникам было трудно войти в работу, а дизайн-долг копился.'
+      'Сложный онбординг для новых сотрудников из-за отсутствия единого источника правды.'
+    ],
+    'c6.a': [
+      'Проанализировал текущие интерфейсы, выявил повторяющиеся паттерны и несостыковки.',
+      'Провёл аудит макетов и фронтенда: собрал варианты кнопок, полей, цветов и отступов, которые разошлись между продуктами.',
+      'Поговорил с дизайнерами и фронтенд-разработчиками: где теряется время при передаче макетов и какие элементы каждый раз собираются с нуля.',
+      'Расставил приоритеты: начал с базовых компонентов, которые есть на большинстве экранов.'
     ],
     'c6.s': [
       'Спроектировал и внедрил единую дизайн-систему: библиотеку компонентов, UX-паттерны и гайдлайны.',
@@ -62,6 +68,12 @@ const I18N = {
     'c5.p': [
       'Кейс в неверной программе или на другом клиенте нельзя было перенести — только пересоздать вручную.',
       'При пересоздании терялась история и задачи, появлялись дубли.'
+    ],
+    'c5.a': [
+      'Разобрал обращения операторов и бэклог: перенос кейсов оказался одной из частых ручных операций.',
+      'Провёл интервью с операторами консьерж-сервиса и посмотрел, как они исправляют ошибки сейчас: пересоздают кейс и вручную копируют историю и задачи.',
+      'Выделил основные сценарии: кейс заведён не в той программе, не на том клиенте, или нужно перенести сразу группу кейсов.',
+      'Вместе с разработчиками проверил ограничения бэкенда: что переносится вместе с кейсом и какие связи нельзя разрывать.'
     ],
     'c5.s': [
       'Флоу переноса из трёх шагов: выбор кейсов → куда переносим → подтверждение.',
@@ -196,7 +208,7 @@ const I18N = {
     'c1.company': 'АМА Консьерж',
     'c1.title': 'Кабинет партнёра финансового менеджера',
     'c1.protoTitle': 'Интерактивный прототип: биржа монет в кабинете партнёра финансового менеджера', 'c1.protoHint': 'Прототип кликабельный · открыть в Figma',
-    'c1.hook': 'Биржа монет в мобильном приложении: как я закрыл разрыв между маркетплейсом и сделкой — сквозная покупка от выбора актива до партнёрского апрува',
+    'c1.hook': 'Биржа монет в мобильном приложении: end-to-end сценарий от выбора актива до партнёрского апрува',
     'c1.s.crumb': 'Биржа · Монеты', 'c1.s.coin': 'Золотая монета Au 999', 'c1.s.coinSub': '31,1 г · инвестиционная', 'c1.s.buy': 'Купить',
     'c1.s.order': 'Заказ #2047', 'c1.s.st1': 'Оформлен', 'c1.s.st2': 'Апрув партнёра', 'c1.s.st3': 'Получен', 'c1.s.toast': 'Партнёр подтвердил сделку',
     'c1.p': [
@@ -205,13 +217,13 @@ const I18N = {
       'Отсутствовала единая компонентная библиотека.'
     ],
     'c1.a': [
-      'Изучил продуктовую и бизнес-модель, а также технические регламенты обработки заказов на стороне бэкенда и внешних партнёров.',
+      'Изучил продуктовую и бизнес-модель, а также технические ограничения обработки заказов на стороне бэкенда и самих партнёров.',
       'Провёл серию интервью с пользователями и сформулировал ключевую JTBD: «Когда я покупаю актив онлайн, я хочу на каждом этапе видеть корректность всех параметров и актуальный статус сделки, чтобы быть уверенным в сохранности средств и не тратить время на возвраты или звонки в поддержку».',
-      'Совместно с CPO построил User Story, внедрил профили пользователей и зафиксировал продуктовые ограничения.'
+      'Совместно с CPO построил User Story и зафиксировал продуктовые ограничения.'
     ],
     'c1.s': [
       'Спроектировал биржу монет и end-to-end сценарий от детальной страницы до оформления заказа.',
-      'Добавил сценарий покупки монет и статусы заказа на разных этапах с учётом взаимодействия с маркетплейсом: оформление заказа → апрув от партнёра → актуальный статус у пользователя.',
+      'Добавил сценарий покупки монет и статусы заказа на разных этапах с учётом взаимодействия с маркетплейсом: оформление заказа → апрув от партнёра → актуальный статус у пользователя (ПФМ).',
       'Создал компонентную библиотеку с учётом масштабирования продукта.'
     ],
     'c1.r': [
@@ -233,12 +245,12 @@ const I18N = {
     ],
     'c2.chat': 'Типичное обращение в поддержку', 'c2.chatSub': 'Клиент · автоплатёж',
     'c2.p': [
-      'Высокий уровень просроченной задолженности: низкая конверсия в автоплатежи приводила к росту операционных рисков и финансовым потерям бизнеса.',
-      'Избыточная нагрузка на поддержку: непрозрачность процессов оплаты и статусов транзакций генерировала большой поток обращений.',
-      'Сложная информационная архитектура препятствовала удержанию пользователей и снижала мотивацию к долгосрочному погашению займов.'
+      'Низкая конверсия в автоплатежи.',
+      'Высокая нагрузка на поддержку из-за непрозрачности процессов оплаты и неочевидных статусов транзакций.',
+      'Снижение мотивации пользователя к долгосрочному погашению займов.'
     ],
     'c2.s': [
-      'Внедрил механики геймификации: спроектировал визуализацию прогресса погашения долга, чтобы мотивировать к досрочным погашениям.',
+      'Внедрил геймификацию: спроектировал прогресс погашения долга, чтобы мотивировать пользователя к досрочным погашениям.',
       'Оптимизировал навигацию через Sticky Bar — ключевые функции доступны в один клик.',
       'Разработал систему интерактивных сторис, которые обучают финансовой грамотности и возможностям портала без текстовой перегрузки интерфейса.'
     ],
@@ -304,11 +316,17 @@ const I18N = {
     'ds.docAlt': 'Checkbox component spec: name, purpose, visual structure, usage variants',
     'c6.tags': 'B2B · B2C · Mobile + Web',
     'c6.title': 'Design system',
-    'c6.hook': 'One component library, UX patterns and guidelines for mobile and web — in light and dark themes. The components are live: switch tabs and themes.',
+    'c6.hook': 'One component library, UX patterns and guidelines for mobile and web — in light and dark themes.',
     'c6.p': [
       'Without a proper design system, products drifted apart in critical ways — hurting how users perceived them and making the products hard to scale.',
       'The team spent a huge amount of effort drawing and building repeating elements from scratch.',
-      'Hard onboarding without a single source of truth: new people struggled to get up to speed, and design debt kept piling up.'
+      'Hard onboarding for new team members without a single source of truth.'
+    ],
+    'c6.a': [
+      'Analysed the existing interfaces and found repeating patterns and inconsistencies.',
+      'Audited the mockups and front-end: collected the button, field, colour and spacing variants that had drifted apart between products.',
+      'Talked to designers and front-end developers about where hand-off time is lost and which elements get rebuilt from scratch every time.',
+      'Set priorities: started with the base components used on most screens.'
     ],
     'c6.s': [
       'Designed and rolled out a unified design system: component library, UX patterns and guidelines.',
@@ -330,6 +348,12 @@ const I18N = {
     'c5.p': [
       'A case under the wrong program or client couldn’t be moved — only recreated by hand.',
       'Recreating lost history and tasks and left duplicates.'
+    ],
+    'c5.a': [
+      'Went through operator requests and the backlog: moving cases turned out to be one of the most frequent manual tasks.',
+      'Interviewed concierge operators and watched how they fix mistakes today: recreate the case and copy history and tasks by hand.',
+      'Identified the main scenarios: a case under the wrong program, under the wrong client, or a whole group of cases to move at once.',
+      'Checked back-end constraints with the developers: what moves together with a case and which links must not break.'
     ],
     'c5.s': [
       'A three-step transfer flow: pick cases → choose where → confirm.',
@@ -464,7 +488,7 @@ const I18N = {
     'c1.company': 'AMA Concierge',
     'c1.title': 'Financial manager partner workspace',
     'c1.protoTitle': 'Interactive prototype: coin exchange in the financial manager partner workspace', 'c1.protoHint': 'Clickable prototype · open in Figma',
-    'c1.hook': 'A coin exchange in the mobile app: how I bridged marketplace and transaction — end-to-end purchase from asset selection to partner approval',
+    'c1.hook': 'A coin exchange in the mobile app: an end-to-end flow from asset selection to partner approval',
     'c1.s.crumb': 'Exchange · Coins', 'c1.s.coin': 'Gold coin Au 999', 'c1.s.coinSub': '31.1 g · bullion', 'c1.s.buy': 'Buy',
     'c1.s.order': 'Order #2047', 'c1.s.st1': 'Placed', 'c1.s.st2': 'Partner approval', 'c1.s.st3': 'Received', 'c1.s.toast': 'Partner approved the deal',
     'c1.p': [
@@ -473,13 +497,13 @@ const I18N = {
       'There was no unified component library.'
     ],
     'c1.a': [
-      'Studied the product and business model, plus the technical rules for processing orders on the back end and at external partners.',
+      'Studied the product and business model, plus the technical constraints of order processing on the back end and on the partners’ side.',
       'Ran a series of user interviews and framed the key JTBD: “When I buy an asset online, I want to see that every parameter is correct and know the current deal status at every step, so I’m sure my money is safe and don’t waste time on returns or support calls.”',
-      'Built the user story together with the CPO, introduced user profiles and documented the product constraints.'
+      'Built the user story together with the CPO and documented the product constraints.'
     ],
     'c1.s': [
       'Designed the coin exchange and an end-to-end flow from the product page to placing an order.',
-      'Added the coin purchase flow and order statuses at every stage, in sync with the marketplace: order placed → partner approval → the user sees the current status.',
+      'Added the coin purchase flow and order statuses at every stage, in sync with the marketplace: order placed → partner approval → the user (the partner financial manager) sees the current status.',
       'Built a component library designed to scale with the product.'
     ],
     'c1.r': [
@@ -501,12 +525,12 @@ const I18N = {
     ],
     'c2.chat': 'A typical support request', 'c2.chatSub': 'Client · autopay',
     'c2.p': [
-      'High overdue debt: low autopay adoption drove up operational risk and financial losses.',
-      'Excessive support load: opaque payment processes and transaction statuses generated a large flow of support requests.',
-      'A complex information architecture hurt retention and reduced motivation to keep repaying loans.'
+      'Low autopay adoption.',
+      'High support load caused by opaque payment processes and unclear transaction statuses.',
+      'Users losing motivation to keep repaying their loans.'
     ],
     'c2.s': [
-      'Introduced gamification: designed a debt repayment progress visualisation to motivate early repayment.',
+      'Introduced gamification: designed repayment progress to motivate users to repay early.',
       'Optimised navigation with a sticky bar, so key actions are one tap away.',
       'Built a system of interactive stories that teach financial literacy and the portal’s features without overloading the UI with text.'
     ],
@@ -589,6 +613,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- Language ---------- */
 let lang = root.getAttribute('lang') === 'en' ? 'en' : 'ru';
+// list items end with ";" and the last one with "." (closing tags kept in place)
+function listPunct(t, last) {
+  return t.replace(/[\s.;]*((?:<\/[a-z]+>)*)\s*$/i, (m, tags) => tags + (/[!?…]$/.test(t.replace(/(<\/[a-z]+>|\s)+$/i, '')) ? '' : (last ? '.' : ';')));
+}
 function applyLang(next) {
   lang = next;
   const d = I18N[lang];
@@ -599,7 +627,8 @@ function applyLang(next) {
   document.querySelectorAll('[data-i18n-title]').forEach(el => { const v = d[el.dataset.i18nTitle]; if (v != null) el.title = v; });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = d[el.dataset.i18nAlt]; if (v != null) el.alt = v; });
   document.querySelectorAll('[data-i18n-list]').forEach(ul => {
-    ul.replaceChildren(...(d[ul.dataset.i18nList] || []).map(t => { const li = document.createElement('li'); li.innerHTML = t; return li; }));
+    const items = d[ul.dataset.i18nList] || [];
+    ul.replaceChildren(...items.map((t, i) => { const li = document.createElement('li'); li.innerHTML = listPunct(t, i === items.length - 1); return li; }));
   });
   document.querySelectorAll('.more').forEach(syncCta);
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
@@ -1135,7 +1164,7 @@ const US_DS = {
     kicker: 'Процесс работы',
     title: 'Компонент: от макета до передачи в разработку',
     replay: 'Проиграть заново',
-    story: '<b>Как дизайнер дизайн-системы</b>, я довожу компонент от запроса до кода, <mark class="us-hl"><b>чтобы</b> разработчик получил спецификацию без догадок</mark>, а дизайн и фронтенд говорили на одном языке.',
+    story: '<b>Как дизайнер дизайн-системы</b>, я довожу компонент от запроса до кода, <mark class="us-hl"><b>чтобы</b> разработчик получил спецификацию без догадок</mark>.',
     legend: { act: 'Дизайн', chk: 'Проверка и ревью', sys: 'Передача и релиз', stop: 'Стоп' },
     phases: [
       { t: 'Запрос и аудит', steps: [
@@ -1175,7 +1204,7 @@ const US_DS = {
     kicker: 'Work process',
     title: 'A component: from mockup to developer handoff',
     replay: 'Replay',
-    story: '<b>As a design system designer</b>, I take a component from request to code <mark class="us-hl"><b>so that</b> developers get a spec with no guesswork</mark> and design and front-end speak the same language.',
+    story: '<b>As a design system designer</b>, I take a component from request to code <mark class="us-hl"><b>so that</b> developers get a spec with no guesswork</mark>.',
     legend: { act: 'Design', chk: 'Check & review', sys: 'Handoff & release', stop: 'Stop' },
     phases: [
       { t: 'Request & audit', steps: [
