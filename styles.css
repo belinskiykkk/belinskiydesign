@@ -1182,16 +1182,20 @@ body { position: relative; }
 .cp-facts dt { font-size: 12px; color: var(--muted); }
 .cp-facts dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
 
-/* prototype on the left, text on the right — and the text flows under it when it runs longer */
-.cp-body { display: flow-root; margin-top: 44px; }
-.cp-media { float: left; width: min(46%, 480px); margin: 0 44px 28px 0; }
+/* two columns: media on the left (stays in view while the text scrolls), text on the right */
+.cp-body { display: flex; align-items: flex-start; gap: 44px; margin-top: 44px; }
+.cp-media { flex: none; width: min(46%, 480px); margin: 0; }
+.cp-body > .cp-media { position: sticky; top: 88px; }
+.cp-aside { flex: none; width: min(58%, 640px); }
+.cp-aside > .cp-media { width: 100%; }
+.cp-text { flex: 1 1 0; min-width: 0; }
 .cp-text { font-size: 15px; line-height: 1.65; }
 .cp-sec + .cp-sec { margin-top: 30px; }
 .cp-sec h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
 .cp-sec h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--line); flex: none; }
 .cp-sec--res h2::before { background: var(--accent); }
 .cp-sec ul { margin: 0; padding: 0; list-style: none; }
-.cp-sec li { position: relative; padding-left: 16px; color: var(--muted); display: flow-root; }   /* each item sits beside the phone, or below it at full width */
+.cp-sec li { position: relative; padding-left: 16px; color: var(--muted); }
 .cp-sec li + li { margin-top: 10px; }
 .cp-sec li::before { content: ""; position: absolute; left: 0; top: .82em; width: 7px; height: 1.5px; background: currentColor; }
 .cp-sec--res li { color: var(--ink); }
@@ -1209,7 +1213,11 @@ body { position: relative; }
 .cp-next-link:hover { border-color: var(--accent); }
 .cp-next-link:hover .arrow { transform: translateX(5px); }
 @media (max-width: 860px) {
-  .cp-media { float: none; width: 100%; margin: 0 0 28px; }
+  .cp-body { display: block; }
+  .cp-media, .cp-aside { width: 100%; }
+  .cp-body > .cp-media { position: relative; top: auto; }
+  .cp-media, .cp-aside { margin: 0 0 28px; }
+  .cp-aside > .cp-media { margin: 0; }
   .cp-head { padding-top: 32px; }
   .cp-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
 }
@@ -1708,7 +1716,7 @@ body { position: relative; }
 .chat-head small { display: block; font-size: 11.5px; color: var(--muted); }
 .chat-ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #6E5FCB; color: #FFF; font-weight: 700; font-size: 13px; flex: none; }
 .chat-body { padding: 14px; display: grid; gap: 8px; justify-items: start; }
-.cp-sec .chat .msg { margin: 0; max-width: 92%; padding: 10px 13px; border-radius: 16px 16px 16px 5px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; line-height: 1.5;
+.chat .msg { margin: 0; max-width: 92%; padding: 10px 13px; border-radius: 16px 16px 16px 5px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; line-height: 1.5;
   opacity: 0; transform: translate3d(0, 8px, 0); transition: opacity 420ms var(--ease), transform 520ms var(--ease); }
 .chat.in .msg { opacity: 1; transform: none; }
 .chat.in .msg:nth-child(2) { transition-delay: 500ms; }
@@ -1719,7 +1727,7 @@ body { position: relative; }
 .msg--typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: chat-dot 1.2s ease-in-out infinite; }
 .msg--typing i:nth-child(2) { animation-delay: .15s; } .msg--typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes chat-dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .cp-sec .chat .msg { opacity: 1; transform: none; transition: none; } .msg--typing i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .chat .msg { opacity: 1; transform: none; transition: none; } .msg--typing i { animation: none; } }
 
 /* Radio states: the 3rd row shows the hover state; every row names its state on hover */
 .is-hover .ds-opt { background: var(--ds-hover); }

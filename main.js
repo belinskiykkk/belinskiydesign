@@ -71,9 +71,8 @@ const I18N = {
     ],
     'c5.a': [
       'Разобрал обращения операторов и бэклог: перенос кейсов оказался одной из частых ручных операций.',
-      'Провёл интервью с операторами консьерж-сервиса и посмотрел, как они исправляют ошибки сейчас: пересоздают кейс и вручную копируют историю и задачи.',
-      'Выделил основные сценарии: кейс заведён не в той программе, не на том клиенте, или нужно перенести сразу группу кейсов.',
-      'Вместе с разработчиками проверил ограничения бэкенда: что переносится вместе с кейсом и какие связи нельзя разрывать.'
+      'Провёл интервью с операторами консьерж-сервиса и посмотрел, как они исправляют ошибки.',
+      'Выделил основные сценарии: кейс заведён не в той программе, не на том клиенте, или нужно перенести сразу группу кейсов.'
     ],
     'c5.s': [
       'Флоу переноса из трёх шагов: выбор кейсов → куда переносим → подтверждение.',
@@ -351,9 +350,8 @@ const I18N = {
     ],
     'c5.a': [
       'Went through operator requests and the backlog: moving cases turned out to be one of the most frequent manual tasks.',
-      'Interviewed concierge operators and watched how they fix mistakes today: recreate the case and copy history and tasks by hand.',
-      'Identified the main scenarios: a case under the wrong program, under the wrong client, or a whole group of cases to move at once.',
-      'Checked back-end constraints with the developers: what moves together with a case and which links must not break.'
+      'Interviewed concierge operators and watched how they fix mistakes.',
+      'Identified the main scenarios: a case under the wrong program, under the wrong client, or a whole group of cases to move at once.'
     ],
     'c5.s': [
       'A three-step transfer flow: pick cases → choose where → confirm.',
