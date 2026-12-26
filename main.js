@@ -1171,16 +1171,16 @@ const US_DS = {
         ['chk', 'В библиотеке уже есть подходящий компонент?', '', '', [['Да', 'Расширяю существующий: новый вариант или стейт'], ['Нет', 'Завожу новый компонент в бэклог']]]
       ] },
       { t: 'Токены и основа', steps: [
-        ['act', 'Собираю компонент только на токенах: цвет, типографика, отступы, радиусы — без «магических» значений'],
-        ['act', 'Через семантические токены проверяю обе темы — светлую и тёмную']
+        ['act', 'Собираю компонент только на токенах: цвет, типографика, отступы, радиусы'],
+        ['act', 'Через токены проверяю обе темы — светлую и тёмную']
       ] },
       { t: 'Отрисовка', steps: [
         ['act', 'Собираю анатомию и варианты на Auto Layout: размеры <mark>S / M / L</mark>'],
         ['act', 'Отрисовываю все стейты:', '', '', null, ['Enabled, Hover, Focused', 'Error, Warning', 'Disabled, Read-only, Skeleton']],
-        ['chk', 'Компонентом удобно пользоваться всем?', 'Текст хорошо читается, всё работает с клавиатуры, в кнопки легко попасть пальцем · Нет → правлю и проверяю снова', 'loop']
+        ['chk', 'Компонентом удобно пользоваться всем?', 'Текст хорошо читается, всё работает с клавиатуры, в кнопки легко попасть пальцем · Если нет → правлю и проверяю снова', 'loop']
       ] },
       { t: 'Документация', steps: [
-        ['act', 'Пишу гайдлайн: назначение, когда использовать и когда нет, do / don’t'],
+        ['act', 'Пишу гайд: когда использовать и когда нет'],
         ['act', 'Описываю поведение и логику стейтов, тексты ошибок, адаптивность']
       ] },
       { t: 'Ревью с разработкой', steps: [
@@ -1189,7 +1189,7 @@ const US_DS = {
       ] },
       { t: 'Передача в разработку', steps: [
         ['sys', 'Помечаю компонент как <mark>Ready for dev</mark> в Dev Mode'],
-        ['sys', 'Передаю в задаче:', '', '', null, ['ссылку на компонент со всеми вариантами', 'токены в JSON для фронтенда', 'аннотации: отступы, поведение, анимации', 'критерии приёмки']]
+        ['sys', 'Передаю в задаче:', '', '', null, ['ссылку на компонент со всеми вариантами', 'токены для фронтенда', 'отступы, поведение, анимации']]
       ] },
       { t: 'Дизайн-ревью и релиз', steps: [
         ['chk', 'Сверяю реализацию в Storybook с макетом', 'Есть расхождения → правки и повторное ревью', 'loop'],
@@ -1211,16 +1211,16 @@ const US_DS = {
         ['chk', 'Does the library already have a fitting component?', '', '', [['Yes', 'Extend it: a new variant or state'], ['No', 'Add a new component to the backlog']]]
       ] },
       { t: 'Tokens & foundations', steps: [
-        ['act', 'Build the component on tokens only — color, type, spacing, radii, no magic numbers'],
-        ['act', 'Check both themes, light and dark, through semantic tokens']
+        ['act', 'Build the component on tokens only — color, type, spacing, radii'],
+        ['act', 'Check both themes, light and dark, through tokens']
       ] },
       { t: 'Design', steps: [
         ['act', 'Lay out the anatomy and variants with Auto Layout: sizes <mark>S / M / L</mark>'],
         ['act', 'Design every state:', '', '', null, ['Enabled, Hover, Focused', 'Error, Warning', 'Disabled, Read-only, Skeleton']],
-        ['chk', 'Is it easy for everyone to use?', 'Text is easy to read, everything works from the keyboard, buttons are easy to tap · No → fix and re-check', 'loop']
+        ['chk', 'Is it easy for everyone to use?', 'Text is easy to read, everything works from the keyboard, buttons are easy to tap · If not → fix and re-check', 'loop']
       ] },
       { t: 'Documentation', steps: [
-        ['act', 'Write the guideline: purpose, when to use and when not to, do / don’t'],
+        ['act', 'Write a guide: when to use it and when not to'],
         ['act', 'Describe behavior and state logic, error copy, responsiveness']
       ] },
       { t: 'Review with developers', steps: [
@@ -1229,7 +1229,7 @@ const US_DS = {
       ] },
       { t: 'Developer handoff', steps: [
         ['sys', 'Mark the component <mark>Ready for dev</mark> in Dev Mode'],
-        ['sys', 'Hand over in the ticket:', '', '', null, ['a link to the component with all variants', 'tokens as JSON for front-end', 'annotations: spacing, behavior, motion', 'acceptance criteria']]
+        ['sys', 'Hand over in the ticket:', '', '', null, ['a link to the component with all variants', 'tokens for front-end', 'spacing, behavior, motion']]
       ] },
       { t: 'Design QA & release', steps: [
         ['chk', 'Compare the Storybook build with the mockup', 'Mismatches → fixes and another review', 'loop'],
